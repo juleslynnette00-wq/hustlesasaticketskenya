@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0" />
 <title>TikitiXchange — Kenya's Official Concert Ticket Resale Market</title>
 <meta name="description" content="Official resale marketplace for SOL FEST (Sauti Sol) and DETTY DEZEMBA: KOLA KOPIA (Wizkid). Verified sellers, secure M-Pesa payments, instant e-ticket delivery." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -667,17 +667,35 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; letter-spac
    WHATSAPP FAB
    ============================================================ */
 .whatsapp-fab {
-  position: fixed; bottom: 24px; right: 24px; z-index: 90;
+  position: fixed; bottom: 20px; right: 20px; z-index: 90;
   display: flex; flex-direction: column; align-items: flex-end; gap: 14px;
+  /* iOS safe area */
+  bottom: max(20px, env(safe-area-inset-bottom));
+  right: max(20px, env(safe-area-inset-right));
+  /* CRITICAL: container must not capture pointer events, only its children */
+  pointer-events: none;
+}
+.whatsapp-fab > * { pointer-events: auto; }
+@media (max-width: 600px) {
+  .whatsapp-fab { bottom: 16px; right: 16px; }
+  .whatsapp-btn { width: 54px; height: 54px; }
+  .whatsapp-btn svg { width: 26px; height: 26px; }
+}
+/* Add bottom padding to body so FAB never covers footer content on mobile */
+@media (max-width: 600px) {
+  body { padding-bottom: 90px; }
 }
 .whatsapp-popup {
-  width: 320px; max-width: calc(100vw - 48px);
+  width: 320px; max-width: calc(100vw - 32px);
   background: var(--surface); border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg); overflow: hidden;
   box-shadow: var(--shadow-lg);
   transform: scale(0.9) translateY(10px); opacity: 0;
   transform-origin: bottom right; pointer-events: none;
   transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .whatsapp-popup.open { transform: scale(1) translateY(0); opacity: 1; pointer-events: auto; }
 .whatsapp-popup-header {
@@ -748,25 +766,48 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; letter-spac
 }
 
 /* ============================================================
-   CHECKOUT MODAL
+   CHECKOUT MODAL — mobile-safe
    ============================================================ */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 200;
   background: rgba(7,4,16,0.78); backdrop-filter: blur(8px);
-  display: none; align-items: center; justify-content: center; padding: 16px;
+  -webkit-backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center;
+  padding: 12px;
   opacity: 0; transition: opacity 0.25s;
+  /* iOS safe areas */
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+  /* Prevent background scroll on iOS */
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 .modal-overlay.open { display: flex; opacity: 1; }
 .modal {
-  width: 100%; max-width: 600px; max-height: 92vh;
+  width: 100%; max-width: 600px;
+  max-height: calc(100dvh - 24px);
   background: var(--bg-2); border: 1px solid var(--border-strong);
   border-radius: var(--radius-xl); overflow: hidden;
   display: flex; flex-direction: column;
   box-shadow: var(--shadow-lg);
   transform: scale(0.95) translateY(10px); opacity: 0;
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s;
+  /* ensure it's on top and tappable */
+  position: relative;
 }
 .modal-overlay.open .modal { transform: scale(1) translateY(0); opacity: 1; }
+
+/* On mobile, modal fills more of the screen */
+@media (max-width: 600px) {
+  .modal-overlay { padding: 0; align-items: stretch; }
+  .modal {
+    max-width: 100%; max-height: 100dvh;
+    border-radius: 0; border: none;
+    min-height: 100dvh;
+  }
+}
 
 .modal-header {
   position: relative; padding: 18px 20px; border-bottom: 1px solid var(--border);
@@ -1042,6 +1083,76 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; letter-spac
 /* Helpers */
 .hidden { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* ============================================================
+   MOBILE TOUCH OPTIMIZATION
+   ============================================================ */
+@media (max-width: 600px) {
+  /* Larger touch targets — Apple recommends 44px minimum */
+  .btn { padding: 13px 20px; font-size: 14px; min-height: 44px; }
+  .btn-sm { padding: 10px 14px; min-height: 36px; }
+  .buy-btn { padding: 12px 18px; font-size: 14px; min-height: 44px; }
+  .qty-btn { width: 44px; height: 44px; }
+  .copy-btn { width: 48px; height: 48px; }
+  .modal-close { width: 40px; height: 40px; }
+  .faq-q { padding: 16px 16px; min-height: 48px; font-size: 14px; }
+  .event-tab { min-height: 56px; }
+  .footer-social { width: 40px; height: 40px; }
+
+  /* Prevent text selection on buttons (feels more app-like) */
+  .btn, .buy-btn, .qty-btn, .copy-btn, .modal-close,
+  .event-tab, .faq-q, .whatsapp-btn, .footer-social,
+  .terms-box, .step-node, .nav a, .header-actions a {
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Make modal body scroll smoothly on iOS */
+  .modal-body {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  /* Form inputs: prevent iOS zoom by ensuring 16px font */
+  .form-input, .form-textarea { font-size: 16px; }
+
+  /* Stepper labels hidden on very small screens to save space */
+  .step-label { display: none; }
+  .step-line { margin: 0 4px; }
+
+  /* Tighter modal header on mobile */
+  .modal-header { padding: 14px 16px; }
+  .modal-body { padding: 18px 16px; }
+
+  /* Event detail side panel stacks below on mobile */
+  .event-detail-content { gap: 16px; }
+  .event-detail-side { width: 100%; }
+
+  /* Hero stats slightly tighter */
+  .stats { gap: 10px; }
+  .stat { padding: 14px 10px; }
+  .stat-value { font-size: 22px; }
+
+  /* Receipt rows: better tap readability */
+  .receipt-row { padding: 7px 0; }
+
+  /* Pay row values: bigger tap target for copy */
+  .pay-row-value { font-size: 18px; padding: 14px 12px; min-height: 52px; }
+
+  /* Guarantee grid stacks */
+  .guarantee { padding: 20px; gap: 16px; }
+
+  /* Footer CTA stacks */
+  .footer-cta { flex-direction: column; text-align: center; gap: 16px; }
+}
+
+/* Prevent pull-to-refresh inside modal/overlay */
+.modal-overlay, .whatsapp-popup { overscroll-behavior: contain; }
+
+/* Fix 100vh issue on mobile browsers (use dvh) */
+@supports (height: 100dvh) {
+  .modal-overlay { }
+}
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
@@ -1636,10 +1747,10 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; letter-spac
 
 /* ---------- CONFIG (EDIT HERE) ---------- */
 const CONFIG = {
-  mpesaPaybill: "4096483",        // <-- EDIT: your M-Pesa Paybill
-  mpesaAccount: "469415M",        // <-- EDIT: your CONSTANT M-Pesa account number (every buyer uses this)
-  whatsappNumber: "254786083878", // <-- EDIT: WhatsApp number, intl format no +
-  whatsappDisplay: "+254 786 083 878",
+  mpesaPaybill: "4069921",        // <-- EDIT: your M-Pesa Paybill
+  mpesaAccount: "TIKITIX",        // <-- EDIT: your CONSTANT M-Pesa account number (every buyer uses this)
+  whatsappNumber: "254712345678", // <-- EDIT: WhatsApp number, intl format no +
+  whatsappDisplay: "+254 712 345 678",
   supportEmail: "support@tikitixchange.co.ke",
 };
 
@@ -1656,7 +1767,7 @@ const EVENTS = [
   {
     id:"sol-fest", name:"SOL FEST", subtitle:"Fanzshow — 19th December",
     headlineArtist:"Sauti Sol",
-    supportingArtists:["Gengetone All-Stars","Boondocks Gang"],
+    supportingArtists:["Bensoul","Okello Max","Nviiri the Storyteller","Gengetone All-Stars","Mbogi Genje","Boondocks Gang"],
     genre:"Afro-Pop · Gengetone · Live Band",
     dateLabel:"17 – 19 Dec 2026",
     ticketDateLabel:"Sat 19 Dec — Fanzshow Night",
@@ -1669,7 +1780,7 @@ const EVENTS = [
   {
     id:"kola-kopia", name:"DETTY DEZEMBA: KOLA KOPIA", subtitle:"Wizkid Live — 12th December",
     headlineArtist:"Wizkid",
-    supportingArtists:["Uncle Waffles",],
+    supportingArtists:["Diamond Platnumz","Adekunle Gold","Sauti Sol (DJ Set)","Nandy","Otile Brown","Khaligraph Jones"],
     genre:"Afrobeats · Bongo · Amapiano",
     dateLabel:"12 Dec 2026 · Jamhuri Day",
     ticketDateLabel:"Fri 12 Dec — Jamhuri Night",
@@ -1829,7 +1940,9 @@ function renderEventTabs() {
       </button>`;
   }).join("");
   $$(".event-tab").forEach(tab => {
-    tab.addEventListener("click", () => {
+    tab.style.touchAction = "manipulation";
+    tab.addEventListener("click", (e) => {
+      e.preventDefault();
       activeEventId = tab.dataset.event;
       renderEventTabs();
       renderEventDetail();
@@ -1908,7 +2021,12 @@ function renderListings() {
       </div>`;
   }).join("");
   $$("[data-buy]").forEach(btn => {
-    btn.addEventListener("click", () => openCheckout(btn.dataset.buy));
+    btn.style.touchAction = "manipulation";
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openCheckout(btn.dataset.buy);
+    });
   });
 }
 
@@ -1924,7 +2042,10 @@ function renderFAQ() {
     </div>
   `).join("");
   $$(".faq-item").forEach(item => {
-    item.querySelector(".faq-q").addEventListener("click", () => {
+    const q = item.querySelector(".faq-q");
+    q.style.touchAction = "manipulation";
+    q.addEventListener("click", (e) => {
+      e.preventDefault();
       const open = item.classList.contains("open");
       $$(".faq-item").forEach(x => {
         x.classList.remove("open");
@@ -1957,16 +2078,31 @@ function setupWhatsapp() {
   const popup = $("#whatsappPopup");
   const btn = $("#whatsappFabBtn");
   const close = $("#whatsappClose");
-  btn.addEventListener("click", () => popup.classList.toggle("open"));
-  close.addEventListener("click", () => popup.classList.remove("open"));
+  btn.style.touchAction = "manipulation";
+  close.style.touchAction = "manipulation";
+  btn.addEventListener("click", (e) => { e.preventDefault(); popup.classList.toggle("open"); });
+  close.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); popup.classList.remove("open"); });
+  // Close popup when clicking outside it (but not on the FAB itself)
+  document.addEventListener("click", (e) => {
+    if (!popup.classList.contains("open")) return;
+    if (popup.contains(e.target) || btn.contains(e.target)) return;
+    popup.classList.remove("open");
+  });
 }
 
 /* ---------- MOBILE NAV ---------- */
 function setupMobileNav() {
   const toggle = $("#menuToggle");
   const nav = $("#mobileNav");
-  toggle.addEventListener("click", () => nav.classList.toggle("open"));
-  $$("#mobileNav a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+  toggle.style.touchAction = "manipulation";
+  toggle.addEventListener("click", (e) => {
+    e.preventDefault();
+    nav.classList.toggle("open");
+  });
+  $$("#mobileNav a").forEach(a => {
+    a.style.touchAction = "manipulation";
+    a.addEventListener("click", () => nav.classList.remove("open"));
+  });
 }
 
 /* ============================================================
@@ -1986,6 +2122,28 @@ function makeReference() {
   return "TX-" + n;
 }
 
+/* iOS-safe scroll lock: save scroll position, fix body so it doesn't jump,
+   and make the modal appear at the top of the viewport where the user is. */
+let _savedScrollY = 0;
+function lockBody() {
+  _savedScrollY = window.scrollY || window.pageYOffset || 0;
+  document.body.style.position = "fixed";
+  document.body.style.top = "-" + _savedScrollY + "px";
+  document.body.style.left = "0";
+  document.body.style.right = "0";
+  document.body.style.width = "100%";
+  document.body.style.overflow = "hidden";
+}
+function unlockBody() {
+  document.body.style.position = "";
+  document.body.style.top = "";
+  document.body.style.left = "";
+  document.body.style.right = "";
+  document.body.style.width = "";
+  document.body.style.overflow = "";
+  window.scrollTo(0, _savedScrollY);
+}
+
 function openCheckout(listingId) {
   const l = LISTINGS.find(x => x.id === listingId);
   if (!l) return;
@@ -1996,13 +2154,16 @@ function openCheckout(listingId) {
   checkout.reference = makeReference();
   checkout.buyer = { name:"", email:"", phone:"", idNumber:"", notes:"", agreeTerms:false };
   renderCheckout();
+  lockBody();
   $("#checkoutOverlay").classList.add("open");
-  document.body.style.overflow = "hidden";
+  // Scroll modal body to top on open
+  const body = $(".modal-body");
+  if (body) body.scrollTop = 0;
 }
 
 function closeCheckout() {
   $("#checkoutOverlay").classList.remove("open");
-  document.body.style.overflow = "";
+  unlockBody();
 }
 
 function gotoStep(step) {
@@ -2090,13 +2251,19 @@ function renderCheckout() {
 }
 
 /* Step 1 handlers */
-$("#qtyMinus").addEventListener("click", () => {
+["qtyMinus","qtyPlus","step1Next","step2Next","step2Back","step3Next","step3Back","step4Done","checkoutClose"].forEach(id => {
+  const el = $("#" + id);
+  if (el) el.style.touchAction = "manipulation";
+});
+$("#qtyMinus").addEventListener("click", (e) => {
+  e.preventDefault();
   if (checkout.quantity > 1) { checkout.quantity--; renderCheckout(); }
 });
-$("#qtyPlus").addEventListener("click", () => {
+$("#qtyPlus").addEventListener("click", (e) => {
+  e.preventDefault();
   if (checkout.quantity < checkout.listing.quantity) { checkout.quantity++; renderCheckout(); }
 });
-$("#step1Next").addEventListener("click", () => gotoStep(1));
+$("#step1Next").addEventListener("click", (e) => { e.preventDefault(); gotoStep(1); });
 
 /* Step 2 handlers — form validation */
 function validateBuyer() {
@@ -2126,13 +2293,15 @@ function validateBuyer() {
   });
 });
 $("#f-notes").addEventListener("input", () => checkout.buyer.notes = $("#f-notes").value);
-$("#termsBox").addEventListener("click", () => {
+$("#termsBox").addEventListener("click", (e) => {
+  e.preventDefault();
   checkout.buyer.agreeTerms = !checkout.buyer.agreeTerms;
   $("#termsCheck").classList.toggle("checked", checkout.buyer.agreeTerms);
 });
 
-$("#step2Back").addEventListener("click", () => gotoStep(0));
-$("#step2Next").addEventListener("click", () => {
+$("#step2Back").addEventListener("click", (e) => { e.preventDefault(); gotoStep(0); });
+$("#step2Next").addEventListener("click", (e) => {
+  e.preventDefault();
   const v = validateBuyer();
   if (!v.allOk) {
     const missing = [];
@@ -2148,27 +2317,57 @@ $("#step2Next").addEventListener("click", () => {
 });
 
 /* Step 3 handlers */
-$("#step3Back").addEventListener("click", () => gotoStep(1));
-$("#step3Next").addEventListener("click", () => gotoStep(3));
+$("#step3Back").addEventListener("click", (e) => { e.preventDefault(); gotoStep(1); });
+$("#step3Next").addEventListener("click", (e) => { e.preventDefault(); gotoStep(3); });
 
 /* Copy buttons */
 $$(".copy-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
+  btn.style.touchAction = "manipulation";
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
     const target = $("#" + btn.dataset.copy);
     copyText(target.textContent, btn.getAttribute("aria-label") || "Copied");
   });
 });
 
 /* Step 4 handlers */
-$("#step4Done").addEventListener("click", closeCheckout);
+$("#step4Done").addEventListener("click", (e) => { e.preventDefault(); closeCheckout(); });
 
-/* Modal close */
-$("#checkoutClose").addEventListener("click", closeCheckout);
+/* Modal close — mobile-safe.
+   On mobile, a tap that opens the modal can "bleed through" to the overlay and
+   trigger an immediate close. We guard with a flag set right after open, and
+   we use a small delay before the backdrop click handler becomes active. */
+$("#checkoutClose").addEventListener("click", (e) => {
+  e.stopPropagation();
+  closeCheckout();
+});
+
+let _overlayClickGuard = false;
 $("#checkoutOverlay").addEventListener("click", (e) => {
+  if (!_overlayClickGuard) return;
   if (e.target === $("#checkoutOverlay")) closeCheckout();
 });
+// Re-enable backdrop click 350ms after each open
+const _origOpenCheckout = openCheckout;
+openCheckout = function(id) {
+  _origOpenCheckout(id);
+  _overlayClickGuard = false;
+  setTimeout(() => { _overlayClickGuard = true; }, 350);
+};
+
+// Stop any click inside the modal from bubbling to the overlay
+$(".modal").addEventListener("click", (e) => e.stopPropagation());
+
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && $("#checkoutOverlay").classList.contains("open")) closeCheckout();
+});
+
+/* Prevent iOS double-tap zoom on buttons */
+["buy-btn","btn","qty-btn","copy-btn","modal-close","event-tab","faq-q","whatsapp-btn","footer-social","terms-box"].forEach(cls => {
+  $$("." + cls).forEach(el => {
+    el.style.touchAction = "manipulation";
+  });
 });
 
 /* ============================================================
@@ -2185,3 +2384,4 @@ setupMobileNav();
 
 </body>
 </html>
+
