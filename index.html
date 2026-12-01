@@ -435,36 +435,30 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; letter-spac
 
 .listing-body { padding: 18px 18px 16px; flex: 1; display: flex; flex-direction: column; }
 
-.listing-seller { display: flex; align-items: center; gap: 12px; }
-.seller-avatar {
-  width: 44px; height: 44px; border-radius: 12px;
-  display: grid; place-items: center; flex-shrink: 0;
-  font-weight: 800; font-size: 14px; color: #fff;
-  font-family: var(--font-display);
+.listing-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.listing-zone {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 13px; font-weight: 600; color: var(--ink-2);
 }
-.seller-name-row { display: flex; align-items: center; gap: 5px; }
-.seller-name { font-weight: 700; font-size: 14px; }
-.verified-tick { color: var(--gold); display: inline-flex; }
-.verified-tick svg { width: 14px; height: 14px; }
-.seller-meta { font-size: 11px; color: var(--ink-3); display: flex; align-items: center; gap: 5px; margin-top: 2px; flex-wrap: wrap; }
-.seller-meta .star { color: var(--gold); display: inline-flex; align-items: center; gap: 2px; }
-.seller-meta .star svg { width: 10px; height: 10px; }
+.listing-zone svg { color: var(--magenta-2); flex-shrink: 0; }
+.event-tab.emerald ~ * .listing-zone svg,
+.listing .listing-zone svg { color: var(--magenta-2); }
 
 .tier-badge {
-  margin-left: auto; padding: 4px 10px; border-radius: 6px;
+  padding: 4px 10px; border-radius: 6px;
   font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
 }
 .tier-badge.vvip { background: linear-gradient(135deg, var(--gold), var(--magenta)); color: #1a0a08; }
 .tier-badge.vip { background: linear-gradient(135deg, var(--violet), var(--magenta)); color: #fff; }
 .tier-badge.regular { background: linear-gradient(135deg, var(--emerald), var(--violet)); color: #fff; }
 
-.listing-seat {
-  margin-top: 14px; padding: 12px; border-radius: var(--radius-sm);
-  background: var(--bg-2); border: 1px solid var(--border);
-  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+.listing-delivery {
+  margin-top: 10px; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; color: var(--emerald-2);
+  background: rgba(18,183,106,0.08); border: 1px solid rgba(18,183,106,0.2);
+  padding: 5px 10px; border-radius: 8px; align-self: flex-start;
 }
-.seat-cell-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-4); font-weight: 600; }
-.seat-cell-value { font-size: 13px; font-weight: 600; margin-top: 2px; }
+.listing-delivery svg { flex-shrink: 0; }
 
 .listing-notes { margin-top: 12px; font-size: 12px; color: var(--ink-3); font-style: italic; padding-left: 10px; border-left: 2px solid var(--border-strong); }
 
@@ -842,15 +836,10 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; letter-spac
   margin-top: 16px; padding: 14px; border-radius: var(--radius-sm);
   background: var(--surface); border: 1px solid var(--border);
 }
-.checkout-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.checkout-detail-grid .seat-cell-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-4); font-weight: 600; }
-.checkout-detail-grid .seat-cell-value { font-size: 13px; font-weight: 600; margin-top: 2px; }
-
-.checkout-seller { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--border); gap: 12px; }
-.checkout-seller-left { display: flex; align-items: center; gap: 10px; }
-.checkout-seller-avatar { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #fff; font-family: var(--font-display); }
-.checkout-seller-name { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
-.checkout-seller-meta { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.checkout-detail-rows { display: flex; flex-direction: column; gap: 10px; }
+.checkout-detail-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cd-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-4); font-weight: 600; }
+.cd-value { font-size: 13px; font-weight: 600; text-align: right; }
 
 .qty-row { margin-top: 18px; }
 .qty-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 600; margin-bottom: 8px; display: block; }
@@ -1149,7 +1138,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; letter-spac
 <section class="hero">
   <div class="hero-grid"></div>
   <div class="container hero-inner">
-    <div class="live-pill"><span class="live-dot"></span> Live marketplace · 20 tickets available now</div>
+    <div class="live-pill"><span class="live-dot"></span> Live marketplace · 30 tickets available now</div>
     <h1 class="h1">Can't make the show? <span class="gradient-text">Pass it on.</span> <span class="gradient-text-emerald">Lock it in.</span></h1>
     <p class="lead">Kenya's official resale market for <strong style="color:var(--ink)">SOL FEST</strong> (Sauti Sol · 19 Dec fanzshow) and <strong style="color:var(--ink)">DETTY DEZEMBA: KOLA KOPIA</strong> (Wizkid · 12 Dec). Buy from verified sellers, pay by M-Pesa, get your e-ticket in minutes.</p>
     <div class="hero-cta">
@@ -1163,7 +1152,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; letter-spac
       <span><svg class="c-violet"><use href="#i-ticket"/></svg> E-ticket transfer</span>
     </div>
     <div class="stats">
-      <div class="stat"><div class="stat-icon"><svg><use href="#i-ticket"/></svg></div><div class="stat-value">20</div><div class="stat-label">Active Listings</div></div>
+      <div class="stat"><div class="stat-icon"><svg><use href="#i-ticket"/></svg></div><div class="stat-value">30</div><div class="stat-label">Active Listings</div></div>
       <div class="stat"><div class="stat-icon" style="background:rgba(18,183,106,0.12);color:var(--emerald-2)"><svg><use href="#i-shield"/></svg></div><div class="stat-value">7</div><div class="stat-label">Verified Sellers</div></div>
       <div class="stat"><div class="stat-icon" style="background:rgba(124,58,237,0.12);color:var(--violet-2)"><svg><use href="#i-users"/></svg></div><div class="stat-value">2.4K</div><div class="stat-label">Happy Buyers</div></div>
       <div class="stat"><div class="stat-icon" style="background:rgba(245,181,68,0.12);color:var(--gold-2)"><svg><use href="#i-star"/></svg></div><div class="stat-value">4.8★</div><div class="stat-label">Avg. Rating</div></div>
@@ -1332,7 +1321,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; letter-spac
     <div class="footer-cta">
       <div>
         <h3>Ready to lock in your <span class="gradient-text">ticket?</span></h3>
-        <p>20 verified listings live now. Prices from KES 2,500.</p>
+        <p>30 verified listings live now. Prices from KES 2,500.</p>
       </div>
       <a href="#events" class="btn btn-primary btn-lg">Browse tickets now</a>
     </div>
@@ -1481,18 +1470,9 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; letter-spac
           </div>
         </div>
         <div class="checkout-detail-block">
-          <div class="checkout-detail-grid">
-            <div><div class="seat-cell-label">Section</div><div class="seat-cell-value" id="ce-section">Regular Green — Row 28</div></div>
-            <div><div class="seat-cell-label">Seats</div><div class="seat-cell-value" id="ce-seats">Seat 102</div></div>
-          </div>
-          <div class="checkout-seller">
-            <div class="checkout-seller-left">
-              <div class="checkout-seller-avatar" id="ce-seller-avatar">AM</div>
-              <div>
-                <div class="checkout-seller-name" id="ce-seller-name">Aisha Mohamed <span class="verified-tick" style="display:none"><svg><use href="#i-verified"/></svg></span></div>
-                <div class="checkout-seller-meta" id="ce-seller-meta">4.8★ · 58 sales · ~6min reply</div>
-              </div>
-            </div>
+          <div class="checkout-detail-rows">
+            <div class="checkout-detail-row"><span class="cd-label">Zone</span><span class="cd-value" id="ce-zone">Regular Field — Standing</span></div>
+            <div class="checkout-detail-row"><span class="cd-label">Delivery</span><span class="cd-value" id="ce-delivery">Instant e-ticket</span></div>
           </div>
         </div>
         <div class="qty-row">
@@ -1633,7 +1613,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; letter-spac
           <div class="confirm-next-title">What happens next?</div>
           <ul>
             <li><svg class="c1"><use href="#i-sparkles"/></svg> E-ticket arrives on your phone within 2 minutes</li>
-            <li><svg class="c2"><use href="#i-whatsapp"/></svg> <span id="conf-seller">Aisha Mohamed</span> will WhatsApp you to confirm handover</li>
+            <li><svg class="c2"><use href="#i-whatsapp"/></svg> Your seller will WhatsApp you to confirm handover</li>
             <li><svg class="c3"><use href="#i-shield"/></svg> Bring your ID (<span id="conf-id">32105467</span>) to the gate — that's your pickup reference</li>
           </ul>
         </div>
@@ -1669,22 +1649,14 @@ function whatsappLink(msg) {
 }
 
 /* ---------- DATA ---------- */
-const SELLERS = [
-  { id:"s1", name:"Brian Otieno", handle:"@brianO", initials:"BO", color:"linear-gradient(135deg,#E11D74,#7C3AED)", verified:true, rating:4.9, sales:47, responseMins:4, location:"Westlands, Nairobi" },
-  { id:"s2", name:"Wanjiru Kamau", handle:"@shiruK", initials:"WK", color:"linear-gradient(135deg,#F5B544,#E11D74)", verified:true, rating:5.0, sales:91, responseMins:2, location:"Karen, Nairobi" },
-  { id:"s3", name:"Kevin Mwangi", handle:"@kevM", initials:"KM", color:"linear-gradient(135deg,#12B76A,#F5B544)", verified:true, rating:4.7, sales:33, responseMins:9, location:"Rongai, Nakuru" },
-  { id:"s4", name:"Aisha Mohamed", handle:"@aishaM", initials:"AM", color:"linear-gradient(135deg,#7C3AED,#12B76A)", verified:true, rating:4.8, sales:58, responseMins:6, location:"Mombasa Road, Nairobi" },
-  { id:"s5", name:"Dennis Kiprotich", handle:"@dennoK", initials:"DK", color:"linear-gradient(135deg,#E11D74,#F5B544)", verified:false, rating:4.4, sales:12, responseMins:18, location:"Eldoret" },
-  { id:"s6", name:"Faith Nyambura", handle:"@faithN", initials:"FN", color:"linear-gradient(135deg,#12B76A,#7C3AED)", verified:true, rating:4.95, sales:124, responseMins:3, location:"Lavington, Nairobi" },
-  { id:"s7", name:"Tony Waithaka", handle:"@tonyW", initials:"TW", color:"linear-gradient(135deg,#F5B544,#7C3AED)", verified:true, rating:4.6, sales:27, responseMins:11, location:"Thika Road, Nairobi" },
-  { id:"s8", name:"Mercy Akinyi", handle:"@mercyA", initials:"MA", color:"linear-gradient(135deg,#E11D74,#12B76A)", verified:true, rating:4.85, sales:73, responseMins:5, location:"Kisumu" },
-];
+/* Open-concert format: no assigned seats, no seller names displayed.
+   Each listing is just tier + zone + quantity + price. */
 
 const EVENTS = [
   {
     id:"sol-fest", name:"SOL FEST", subtitle:"Fanzshow — 19th December",
     headlineArtist:"Sauti Sol",
-    supportingArtists:["Bensoul","Okello Max","Nviiri the Storyteller","Gengetone All-Stars","Mbogi Genje","Boondocks Gang"],
+    supportingArtists:["Gengetone All-Stars","Boondocks Gang"],
     genre:"Afro-Pop · Gengetone · Live Band",
     dateLabel:"17 – 19 Dec 2026",
     ticketDateLabel:"Sat 19 Dec — Fanzshow Night",
@@ -1697,7 +1669,7 @@ const EVENTS = [
   {
     id:"kola-kopia", name:"DETTY DEZEMBA: KOLA KOPIA", subtitle:"Wizkid Live — 12th December",
     headlineArtist:"Wizkid",
-    supportingArtists:["Diamond Platnumz","Adekunle Gold","Sauti Sol (DJ Set)","Nandy","Otile Brown","Khaligraph Jones"],
+    supportingArtists:["Uncle Waffles",],
     genre:"Afrobeats · Bongo · Amapiano",
     dateLabel:"12 Dec 2026 · Jamhuri Day",
     ticketDateLabel:"Fri 12 Dec — Jamhuri Night",
@@ -1709,32 +1681,48 @@ const EVENTS = [
   },
 ];
 
-/* LISTINGS — wide variety: tiers (Regular/VIP/VVIP), sections, group bundles,
-   single seats, hardcopy+eticket mix, all in 2500-3500 range */
+/* LISTINGS — 15 per event, varied prices across 2500–3500.
+   Open concert: zone-based, no seat numbers, no seller names. */
 const LISTINGS = [
-  // ---- SOL FEST (19 Dec fanzshow) - 10 listings ----
-  { id:"l-sol-1", eventId:"sol-fest", sellerId:"s6", tier:"VVIP", section:"VVIP Gold — Row A", seatInfo:"Seat 7 (front rail)", quantity:1, price:3500, postedHoursAgo:2, viewingNow:14, hot:true, notes:"Front rail, next to stage ramp. Original PDF + transfer receipt available." },
-  { id:"l-sol-2", eventId:"sol-fest", sellerId:"s2", tier:"VIP", section:"VIP Block C — Row 12", seatInfo:"Seats 23 & 24 (together)", quantity:2, price:3200, postedHoursAgo:5, viewingNow:9, notes:"Selling both together only. E-ticket transfer via official SOL FEST portal." },
-  { id:"l-sol-3", eventId:"sol-fest", sellerId:"s1", tier:"VIP", section:"VIP Block A — Row 4", seatInfo:"Seat 11", quantity:1, price:3100, postedHoursAgo:8, viewingNow:6 },
-  { id:"l-sol-4", eventId:"sol-fest", sellerId:"s4", tier:"Regular", section:"Regular Green — Row 28", seatInfo:"Seat 102", quantity:1, price:2500, postedHoursAgo:1, viewingNow:22, hot:true, notes:"Cheapest on the platform. Moving abroad, can't attend." },
-  { id:"l-sol-5", eventId:"sol-fest", sellerId:"s7", tier:"Regular", section:"Regular Green — Row 15", seatInfo:"Seats 44, 45 & 46", quantity:3, price:2700, postedHoursAgo:3, viewingNow:11, notes:"Group of 3 — perfect for squad. Selling together only." },
-  { id:"l-sol-6", eventId:"sol-fest", sellerId:"s8", tier:"VIP", section:"VIP Block B — Row 8", seatInfo:"Seat 19", quantity:1, price:3000, postedHoursAgo:6, viewingNow:4 },
-  { id:"l-sol-7", eventId:"sol-fest", sellerId:"s5", tier:"Regular", section:"Regular Yellow — Row 40", seatInfo:"Seat 88", quantity:1, price:2600, postedHoursAgo:12, viewingNow:3 },
-  { id:"l-sol-8", eventId:"sol-fest", sellerId:"s3", tier:"VVIP", section:"VVIP Gold — Row C", seatInfo:"Seat 5", quantity:1, price:3400, postedHoursAgo:4, viewingNow:7, notes:"Hard copy + e-ticket. Will meet at Kasarani gate if preferred." },
-  { id:"l-sol-9", eventId:"sol-fest", sellerId:"s6", tier:"VIP", section:"VIP Block A — Row 2", seatInfo:"Seats 5 & 6 (together)", quantity:2, price:3300, postedHoursAgo:2, viewingNow:8, notes:"Second row from stage ramp. Two adjacent seats." },
-  { id:"l-sol-10", eventId:"sol-fest", sellerId:"s2", tier:"Regular", section:"Regular Green — Row 22", seatInfo:"Seat 67", quantity:1, price:2800, postedHoursAgo:9, viewingNow:5 },
+  // ---- SOL FEST (19 Dec fanzshow) — 15 listings ----
+  // Regular tier (5)
+  { id:"l-sol-1",  eventId:"sol-fest", tier:"Regular", zone:"Regular Field — Standing", quantity:1, price:2500, postedHoursAgo:1,  viewingNow:24, hot:true,  delivery:"Instant e-ticket" },
+  { id:"l-sol-2",  eventId:"sol-fest", tier:"Regular", zone:"Regular Field — Standing", quantity:2, price:2550, postedHoursAgo:3,  viewingNow:12, delivery:"Instant e-ticket" },
+  { id:"l-sol-3",  eventId:"sol-fest", tier:"Regular", zone:"Regular Field — Standing", quantity:1, price:2600, postedHoursAgo:5,  viewingNow:8,  delivery:"E-ticket transfer" },
+  { id:"l-sol-4",  eventId:"sol-fest", tier:"Regular", zone:"Regular Field — Standing", quantity:3, price:2650, postedHoursAgo:7,  viewingNow:15, hot:true, delivery:"Instant e-ticket", notes:"Group of 3 — selling together only." },
+  { id:"l-sol-5",  eventId:"sol-fest", tier:"Regular", zone:"Regular Field — Standing", quantity:1, price:2700, postedHoursAgo:9,  viewingNow:5,  delivery:"E-ticket + hard copy" },
+  // VIP tier (6)
+  { id:"l-sol-6",  eventId:"sol-fest", tier:"VIP", zone:"VIP Gold Zone — Front", quantity:1, price:2900, postedHoursAgo:2,  viewingNow:11, delivery:"Instant e-ticket" },
+  { id:"l-sol-7",  eventId:"sol-fest", tier:"VIP", zone:"VIP Gold Zone — Front", quantity:2, price:2950, postedHoursAgo:4,  viewingNow:9,  delivery:"Instant e-ticket", notes:"Pair — selling together only." },
+  { id:"l-sol-8",  eventId:"sol-fest", tier:"VIP", zone:"VIP Gold Zone — Front", quantity:1, price:3000, postedHoursAgo:6,  viewingNow:7,  delivery:"E-ticket transfer" },
+  { id:"l-sol-9",  eventId:"sol-fest", tier:"VIP", zone:"VIP Silver Zone", quantity:1, price:3050, postedHoursAgo:8,  viewingNow:4,  delivery:"Instant e-ticket" },
+  { id:"l-sol-10", eventId:"sol-fest", tier:"VIP", zone:"VIP Silver Zone", quantity:2, price:3100, postedHoursAgo:10, viewingNow:6,  delivery:"E-ticket + hard copy", notes:"Two adjacent entries." },
+  { id:"l-sol-11", eventId:"sol-fest", tier:"VIP", zone:"VIP Gold Zone — Front", quantity:1, price:3200, postedHoursAgo:3,  viewingNow:10, hot:true, delivery:"Instant e-ticket" },
+  // VVIP tier (4)
+  { id:"l-sol-12", eventId:"sol-fest", tier:"VVIP", zone:"VVIP Pit — Front Rail", quantity:1, price:3300, postedHoursAgo:2,  viewingNow:13, delivery:"Instant e-ticket" },
+  { id:"l-sol-13", eventId:"sol-fest", tier:"VVIP", zone:"VVIP Pit — Front Rail", quantity:1, price:3400, postedHoursAgo:5,  viewingNow:8,  delivery:"E-ticket + hard copy", notes:"Front rail spot — closest to stage." },
+  { id:"l-sol-14", eventId:"sol-fest", tier:"VVIP", zone:"VVIP Pit — Front Rail", quantity:1, price:3450, postedHoursAgo:7,  viewingNow:5,  delivery:"Instant e-ticket" },
+  { id:"l-sol-15", eventId:"sol-fest", tier:"VVIP", zone:"VVIP Premium Zone", quantity:1, price:3500, postedHoursAgo:1,  viewingNow:18, hot:true, delivery:"Instant e-ticket", notes:"Premium zone — open bar included." },
 
-  // ---- KOLA KOPIA (12 Dec) - 10 listings ----
-  { id:"l-kk-1", eventId:"kola-kopia", sellerId:"s6", tier:"VVIP", section:"Starboy Pit — Front", seatInfo:"Standing pit wristband", quantity:1, price:3500, postedHoursAgo:1, viewingNow:18, hot:true, notes:"Front-pit wristband. Closer than front row seated. Original PDF." },
-  { id:"l-kk-2", eventId:"kola-kopia", sellerId:"s2", tier:"VIP", section:"VIP Gold — Row 3", seatInfo:"Seats 14 & 15", quantity:2, price:3300, postedHoursAgo:7, viewingNow:8, notes:"Two adjacent. E-ticket instant transfer after M-Pesa confirms." },
-  { id:"l-kk-3", eventId:"kola-kopia", sellerId:"s4", tier:"VIP", section:"VIP Gold — Row 7", seatInfo:"Seat 22", quantity:1, price:3000, postedHoursAgo:9, viewingNow:5 },
-  { id:"l-kk-4", eventId:"kola-kopia", sellerId:"s1", tier:"Regular", section:"Regular Field — Standing", seatInfo:"General field entry", quantity:2, price:2500, postedHoursAgo:2, viewingNow:16, hot:true, notes:"Two general-field entries. Selling as a pair." },
-  { id:"l-kk-5", eventId:"kola-kopia", sellerId:"s8", tier:"Regular", section:"Regular Field — Standing", seatInfo:"General field entry", quantity:1, price:2600, postedHoursAgo:4, viewingNow:6 },
-  { id:"l-kk-6", eventId:"kola-kopia", sellerId:"s3", tier:"VIP", section:"VIP Silver — Row 12", seatInfo:"Seats 8 & 9", quantity:2, price:2900, postedHoursAgo:10, viewingNow:4 },
-  { id:"l-kk-7", eventId:"kola-kopia", sellerId:"s7", tier:"VVIP", section:"Starboy Pit — Front", seatInfo:"Standing pit wristband", quantity:1, price:3400, postedHoursAgo:3, viewingNow:9 },
-  { id:"l-kk-8", eventId:"kola-kopia", sellerId:"s5", tier:"Regular", section:"Regular Field — Standing", seatInfo:"General field entry", quantity:1, price:2700, postedHoursAgo:14, viewingNow:2 },
-  { id:"l-kk-9", eventId:"kola-kopia", sellerId:"s6", tier:"VIP", section:"VIP Gold — Row 5", seatInfo:"Seat 18", quantity:1, price:3100, postedHoursAgo:5, viewingNow:7, notes:"Center stage view. E-ticket transfer within 5 min of payment." },
-  { id:"l-kk-10", eventId:"kola-kopia", sellerId:"s2", tier:"VVIP", section:"VVIP Skybox — Suite 4", seatInfo:"Shared suite (4 pax)", quantity:1, price:3200, postedHoursAgo:6, viewingNow:10, notes:"Skybox suite access — open bar included. Single entry." },
+  // ---- KOLA KOPIA (12 Dec) — 15 listings ----
+  // Regular tier (5)
+  { id:"l-kk-1",  eventId:"kola-kopia", tier:"Regular", zone:"Regular Field — Standing", quantity:1, price:2500, postedHoursAgo:1,  viewingNow:21, hot:true, delivery:"Instant e-ticket" },
+  { id:"l-kk-2",  eventId:"kola-kopia", tier:"Regular", zone:"Regular Field — Standing", quantity:2, price:2600, postedHoursAgo:3,  viewingNow:14, delivery:"Instant e-ticket", notes:"Pair — selling together." },
+  { id:"l-kk-3",  eventId:"kola-kopia", tier:"Regular", zone:"Regular Field — Standing", quantity:1, price:2700, postedHoursAgo:5,  viewingNow:7,  delivery:"E-ticket transfer" },
+  { id:"l-kk-4",  eventId:"kola-kopia", tier:"Regular", zone:"Regular Field — Standing", quantity:3, price:2750, postedHoursAgo:6,  viewingNow:16, hot:true, delivery:"Instant e-ticket", notes:"Group of 3 — squad bundle." },
+  { id:"l-kk-5",  eventId:"kola-kopia", tier:"Regular", zone:"Regular Field — Standing", quantity:1, price:2800, postedHoursAgo:9,  viewingNow:4,  delivery:"E-ticket + hard copy" },
+  // VIP tier (6)
+  { id:"l-kk-6",  eventId:"kola-kopia", tier:"VIP", zone:"VIP Gold Zone — Front", quantity:1, price:2900, postedHoursAgo:2,  viewingNow:10, delivery:"Instant e-ticket" },
+  { id:"l-kk-7",  eventId:"kola-kopia", tier:"VIP", zone:"VIP Gold Zone — Front", quantity:2, price:3000, postedHoursAgo:4,  viewingNow:8,  delivery:"Instant e-ticket", notes:"Pair — adjacent entries." },
+  { id:"l-kk-8",  eventId:"kola-kopia", tier:"VIP", zone:"VIP Silver Zone", quantity:1, price:3050, postedHoursAgo:7,  viewingNow:5,  delivery:"E-ticket transfer" },
+  { id:"l-kk-9",  eventId:"kola-kopia", tier:"VIP", zone:"VIP Gold Zone — Front", quantity:1, price:3100, postedHoursAgo:8,  viewingNow:6,  delivery:"Instant e-ticket" },
+  { id:"l-kk-10", eventId:"kola-kopia", tier:"VIP", zone:"VIP Silver Zone", quantity:2, price:3150, postedHoursAgo:11, viewingNow:4,  delivery:"E-ticket + hard copy" },
+  { id:"l-kk-11", eventId:"kola-kopia", tier:"VIP", zone:"VIP Gold Zone — Front", quantity:1, price:3250, postedHoursAgo:3,  viewingNow:9,  hot:true, delivery:"Instant e-ticket" },
+  // VVIP tier (4)
+  { id:"l-kk-12", eventId:"kola-kopia", tier:"VVIP", zone:"Starboy Pit — Front", quantity:1, price:3350, postedHoursAgo:2,  viewingNow:15, delivery:"Instant e-ticket", notes:"Front pit — closest to Wizkid." },
+  { id:"l-kk-13", eventId:"kola-kopia", tier:"VVIP", zone:"Starboy Pit — Front", quantity:1, price:3400, postedHoursAgo:4,  viewingNow:11, delivery:"E-ticket + hard copy" },
+  { id:"l-kk-14", eventId:"kola-kopia", tier:"VVIP", zone:"Starboy Pit — Front", quantity:1, price:3450, postedHoursAgo:6,  viewingNow:7,  delivery:"Instant e-ticket" },
+  { id:"l-kk-15", eventId:"kola-kopia", tier:"VVIP", zone:"VVIP Skybox Suite", quantity:1, price:3500, postedHoursAgo:1,  viewingNow:19, hot:true, delivery:"Instant e-ticket", notes:"Skybox suite — open bar included." },
 ];
 
 const FAQS = [
@@ -1769,7 +1757,6 @@ const WHATSAPP_QUICK = [
 function $(s, p) { return (p || document).querySelector(s); }
 function $$(s, p) { return Array.from((p || document).querySelectorAll(s)); }
 function formatKES(n) { return "KES " + n.toLocaleString("en-KE"); }
-function getSeller(id) { return SELLERS.find(s => s.id === id); }
 function getEvent(id) { return EVENTS.find(e => e.id === id); }
 function getListings(eventId) { return LISTINGS.filter(l => l.eventId === eventId).sort((a,b) => a.price - b.price); }
 function tierClass(t) { return t === "VVIP" ? "vvip" : t === "VIP" ? "vip" : "regular"; }
@@ -1891,41 +1878,24 @@ function renderListings() {
   const listings = getListings(activeEventId);
   const emerald = ev.accent === "emerald";
   $("#listings").innerHTML = listings.map((l, i) => {
-    const s = getSeller(l.sellerId);
     const tier = tierClass(l.tier);
     const hot = l.hot ? `<div class="listing-hot">${svgIcon("i-fire", 10)} Hot</div>` : "";
     const notes = l.notes ? `<div class="listing-notes">"${l.notes}"</div>` : "";
-    const verifiedTick = s.verified ? `<span class="verified-tick">${svgIcon("i-verified", 14)}</span>` : "";
     return `
       <div class="listing" data-listing="${l.id}">
         ${hot}
         <div class="listing-stripe ${tier}"></div>
         <div class="listing-body">
-          <div class="listing-seller">
-            <div class="seller-avatar" style="background:${s.color}">${s.initials}</div>
-            <div style="flex:1;min-width:0">
-              <div class="seller-name-row">
-                <span class="seller-name">${s.name}</span>
-                ${verifiedTick}
-              </div>
-              <div class="seller-meta">
-                <span>${s.handle}</span> ·
-                <span class="star">${svgIcon("i-star", 10)} ${s.rating.toFixed(1)}</span> ·
-                <span>${s.sales} sales</span>
-              </div>
-            </div>
+          <div class="listing-head">
             <span class="tier-badge ${tier}">${l.tier}</span>
+            <span class="listing-zone">${svgIcon("i-pin", 13)} ${l.zone}</span>
           </div>
-          <div class="listing-seat">
-            <div><div class="seat-cell-label">Section</div><div class="seat-cell-value">${l.section}</div></div>
-            <div><div class="seat-cell-label">Seats</div><div class="seat-cell-value">${l.seatInfo}</div></div>
-          </div>
+          <div class="listing-delivery">${svgIcon("i-bolt", 12)} ${l.delivery}</div>
           ${notes}
           <div class="listing-meta">
             <span class="hot">${svgIcon("i-eye", 11)} ${l.viewingNow} viewing now</span>
             <span>${svgIcon("i-clock", 11)} Posted ${l.postedHoursAgo}h ago</span>
             <span>${svgIcon("i-users", 11)} ${l.quantity} ticket${l.quantity > 1 ? "s" : ""} available</span>
-            <span class="time">${svgIcon("i-bolt", 11)} ~${s.responseMins}min reply</span>
           </div>
           <div class="listing-footer">
             <div>
@@ -2043,7 +2013,6 @@ function gotoStep(step) {
 function renderCheckout() {
   const { listing: l, event: ev, step, quantity, reference } = checkout;
   if (!l || !ev) return;
-  const seller = getSeller(l.sellerId);
   const total = l.price * quantity;
   const emerald = ev.accent === "emerald";
 
@@ -2071,12 +2040,8 @@ function renderCheckout() {
   const tierEl = $("#ce-tier");
   tierEl.textContent = l.tier;
   tierEl.className = "tier-badge " + tierClass(l.tier);
-  $("#ce-section").textContent = l.section;
-  $("#ce-seats").textContent = l.seatInfo;
-  $("#ce-seller-avatar").textContent = seller.initials;
-  $("#ce-seller-avatar").style.background = seller.color;
-  $("#ce-seller-name").innerHTML = seller.name + (seller.verified ? ` <span class="verified-tick">${svgIcon("i-verified", 14)}</span>` : "");
-  $("#ce-seller-meta").textContent = `${seller.rating.toFixed(1)}★ · ${seller.sales} sales · ~${seller.responseMins}min reply`;
+  $("#ce-zone").textContent = l.zone;
+  $("#ce-delivery").textContent = l.delivery;
   $("#ce-max").textContent = l.quantity;
   $("#qtyValue").textContent = quantity;
   $("#qtyHint").textContent = `${l.quantity - quantity} will remain after your purchase`;
@@ -2102,7 +2067,6 @@ function renderCheckout() {
   $("#conf-email").textContent = checkout.buyer.email || "your email";
   $("#conf-ref").textContent = reference;
   $("#conf-total").textContent = formatKES(total);
-  $("#conf-seller").textContent = seller.name;
   $("#conf-id").textContent = checkout.buyer.idNumber || "your ID";
   $("#confWhatsapp").href = whatsappLink(`Hi! I've completed purchase ${reference}. I want to confirm my e-ticket delivery.`);
   $("#conf-body").innerHTML = `
@@ -2110,11 +2074,10 @@ function renderCheckout() {
     <div class="receipt-row"><span class="label">Date</span><span class="val">${ev.ticketDateLabel}</span></div>
     <div class="receipt-row"><span class="label">Venue</span><span class="val">${ev.venue}, ${ev.city}</span></div>
     <div class="receipt-row"><span class="label">Tier</span><span class="val">${l.tier}</span></div>
-    <div class="receipt-row"><span class="label">Section</span><span class="val">${l.section}</span></div>
-    <div class="receipt-row"><span class="label">Seats</span><span class="val">${l.seatInfo}</span></div>
+    <div class="receipt-row"><span class="label">Zone</span><span class="val">${l.zone}</span></div>
+    <div class="receipt-row"><span class="label">Delivery</span><span class="val">${l.delivery}</span></div>
     <div class="receipt-row"><span class="label">Quantity</span><span class="val">${quantity} × ${formatKES(l.price)}</span></div>
     <div class="receipt-row"><span class="label">Buyer</span><span class="val">${checkout.buyer.name || "—"}</span></div>
-    <div class="receipt-row"><span class="label">Seller</span><span class="val">${seller.name} (${seller.handle})</span></div>
   `;
 
   // Step 2 form - reflect current buyer values
