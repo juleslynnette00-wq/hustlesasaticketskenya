@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TikitiXchange — Kenya's Official Concert Ticket Resale Market</title>
+<meta name="description" content="Official resale marketplace for SOL FEST (Sauti Sol) and DETTY DEZEMBA: KOLA KOPIA (Wizkid). Verified sellers, secure M-Pesa payments, instant e-ticket delivery." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TIKITIXCHANGE — OFFICIAL SINGLE-FILE BUILD
+   ============================================================ */
+
+/* ---------- CONFIG (EDIT PAYBILL & WHATSAPP HERE) ---------- */
+:root {
+  /* M-PESA PAYBILL — EDIT TO YOUR REAL NUMBER */
+  --mpesa-paybill: "4069921";
+
+  /* WHATSAPP SUPPORT NUMBER — INTERNATIONAL FORMAT, NO + */
+  --whatsapp-number: "254712345678";
+  --whatsapp-display: "+254 712 345 678";
+
+  /* BRAND COLORS — official, solid, no glass */
+  --bg: #0B0712;
+  --bg-2: #120B1C;
+  --surface: #181024;
+  --surface-2: #1F1430;
+  --surface-3: #271A3D;
+  --border: #2D1F44;
+  --border-strong: #3D2A5A;
+
+  --ink: #F5F0FA;
+  --ink-2: #C5BADB;
+  --ink-3: #9085A8;
+  --ink-4: #6B5F82;
+
+  --magenta: #E11D74;
+  --magenta-2: #FF2D8F;
+  --magenta-deep: #A80F56;
+  --violet: #7C3AED;
+  --violet-2: #9D5CFF;
+  --gold: #F5B544;
+  --gold-2: #FFC76B;
+  --emerald: #12B76A;
+  --emerald-2: #16DB8A;
+  --crimson: #E5484D;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow: 0 8px 24px rgba(0,0,0,0.35);
+  --shadow-lg: 0 20px 50px rgba(0,0,0,0.45);
+  --shadow-magenta: 0 8px 30px rgba(225, 29, 116, 0.35);
+  --shadow-emerald: 0 8px 30px rgba(18, 183, 106, 0.35);
+  --shadow-gold: 0 8px 30px rgba(245, 181, 68, 0.35);
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+*::selection { background: var(--magenta); color: #fff; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+.section { padding: 80px 0; }
+@media (max-width: 768px) { .section { padding: 56px 0; } }
+
+.section-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  border: 1px solid var(--border-strong); background: var(--surface);
+}
+.eyebrow.magenta { color: var(--magenta-2); border-color: rgba(225,29,116,0.4); background: rgba(225,29,116,0.08); }
+.eyebrow.emerald { color: var(--emerald-2); border-color: rgba(18,183,106,0.4); background: rgba(18,183,106,0.08); }
+.eyebrow.gold { color: var(--gold-2); border-color: rgba(245,181,68,0.4); background: rgba(245,181,68,0.08); }
+.eyebrow.violet { color: var(--violet-2); border-color: rgba(124,58,237,0.4); background: rgba(124,58,237,0.08); }
+
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
+.h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 800; }
+.h2 { font-size: clamp(28px, 4.5vw, 44px); font-weight: 800; }
+.h3 { font-size: clamp(20px, 2.5vw, 26px); }
+.lead { font-size: 17px; color: var(--ink-2); margin-top: 16px; line-height: 1.6; }
+@media (max-width: 768px) { .lead { font-size: 15px; } }
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--magenta-2) 0%, var(--violet-2) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+}
+.gradient-text-emerald {
+  background: linear-gradient(135deg, var(--emerald-2) 0%, var(--gold-2) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 22px; border-radius: 999px;
+  font-weight: 700; font-size: 14px; letter-spacing: 0.01em;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--magenta) 0%, var(--violet) 100%);
+  color: #fff; box-shadow: var(--shadow-magenta);
+}
+.btn-primary:hover { box-shadow: 0 12px 40px rgba(225,29,116,0.5); transform: translateY(-1px); }
+.btn-emerald {
+  background: linear-gradient(135deg, var(--emerald) 0%, #0E8E50 100%);
+  color: #fff; box-shadow: var(--shadow-emerald);
+}
+.btn-emerald:hover { box-shadow: 0 12px 40px rgba(18,183,106,0.5); transform: translateY(-1px); }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, #D8941F 100%);
+  color: #1a0a08; box-shadow: var(--shadow-gold);
+}
+.btn-gold:hover { box-shadow: 0 12px 40px rgba(245,181,68,0.5); transform: translateY(-1px); }
+.btn-ghost {
+  background: var(--surface-2); color: var(--ink); border-color: var(--border-strong);
+}
+.btn-ghost:hover { background: var(--surface-3); border-color: var(--magenta); }
+.btn-outline {
+  background: transparent; color: var(--ink); border-color: var(--border-strong);
+}
+.btn-outline:hover { border-color: var(--magenta-2); color: var(--magenta-2); }
+.btn-block { width: 100%; }
+.btn-lg { padding: 15px 28px; font-size: 15px; }
+.btn-sm { padding: 8px 14px; font-size: 12px; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(11, 7, 18, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 11px;
+  background: linear-gradient(135deg, var(--magenta) 0%, var(--violet) 100%);
+  display: grid; place-items: center; color: #fff;
+  box-shadow: var(--shadow-magenta);
+}
+.brand-mark svg { width: 22px; height: 22px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-name { font-family: var(--font-display); font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+.brand-sub { font-size: 9px; letter-spacing: 0.2em; color: var(--ink-4); text-transform: uppercase; margin-top: 3px; font-weight: 600; }
+
+.nav { display: flex; align-items: center; gap: 28px; }
+.nav a { font-size: 14px; color: var(--ink-2); font-weight: 500; transition: color 0.2s; }
+.nav a:hover { color: var(--ink); }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.verified-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: var(--emerald-2);
+  background: rgba(18,183,106,0.08); border: 1px solid rgba(18,183,106,0.25);
+}
+.verified-pill svg { width: 13px; height: 13px; }
+
+@media (max-width: 880px) {
+  .nav { display: none; }
+  .verified-pill { display: none; }
+}
+
+/* Mobile menu toggle */
+.menu-toggle {
+  display: none; width: 40px; height: 40px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  align-items: center; justify-content: center;
+}
+@media (max-width: 880px) { .menu-toggle { display: flex; } }
+.menu-toggle svg { width: 20px; height: 20px; color: var(--ink-2); }
+
+.mobile-nav {
+  display: none; flex-direction: column; gap: 4px;
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a { padding: 10px 12px; border-radius: 8px; color: var(--ink-2); font-size: 15px; font-weight: 500; }
+.mobile-nav a:hover { background: var(--surface-2); color: var(--ink); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative; padding: 60px 0 80px;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(225,29,116,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 10%, rgba(124,58,237,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 40% at 50% 90%, rgba(18,183,106,0.12) 0%, transparent 60%),
+    var(--bg);
+  overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
+}
+
+.hero-inner { position: relative; text-align: center; max-width: 880px; margin: 0 auto; }
+.live-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 7px 16px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border-strong);
+  font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 24px;
+}
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--emerald-2);
+  position: relative;
+}
+.live-dot::after {
+  content: ''; position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid var(--emerald-2); animation: ping 1.8s ease-out infinite; opacity: 0.6;
+}
+@keyframes ping {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.hero h1 { margin-bottom: 24px; }
+.hero .lead { max-width: 660px; margin-left: auto; margin-right: auto; }
+
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
+
+.hero-trust {
+  display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;
+  margin-top: 28px; font-size: 12px; color: var(--ink-3);
+}
+.hero-trust span { display: inline-flex; align-items: center; gap: 6px; }
+.hero-trust svg { width: 14px; height: 14px; }
+.hero-trust .c-magenta { color: var(--magenta-2); }
+.hero-trust .c-emerald { color: var(--emerald-2); }
+.hero-trust .c-gold { color: var(--gold-2); }
+.hero-trust .c-violet { color: var(--violet-2); }
+
+/* Stats */
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  max-width: 820px; margin: 56px auto 0;
+}
+.stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 14px; text-align: center;
+}
+.stat-icon {
+  width: 36px; height: 36px; border-radius: 10px; margin: 0 auto 10px;
+  display: grid; place-items: center;
+  background: rgba(225,29,116,0.12); color: var(--magenta-2);
+}
+.stat-icon svg { width: 18px; height: 18px; }
+.stat-value { font-family: var(--font-display); font-size: 26px; font-weight: 800; }
+.stat-label { font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; font-weight: 600; }
+@media (max-width: 600px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Marquee ticker */
+.ticker {
+  margin-top: 64px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  background: var(--surface); overflow: hidden; padding: 14px 0;
+}
+.ticker-track {
+  display: flex; gap: 40px; white-space: nowrap;
+  animation: marquee 35s linear infinite; width: max-content;
+}
+.ticker-track span { font-size: 13px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* ============================================================
+   EVENTS SECTION
+   ============================================================ */
+.event-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+@media (max-width: 720px) { .event-tabs { grid-template-columns: 1fr; } }
+
+.event-tab {
+  position: relative; overflow: hidden; border-radius: var(--radius-lg);
+  border: 2px solid var(--border); cursor: pointer; transition: all 0.25s;
+  text-align: left; padding: 0;
+}
+.event-tab:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+.event-tab.active { border-color: var(--magenta); box-shadow: var(--shadow-magenta); }
+.event-tab.active.emerald { border-color: var(--emerald); box-shadow: var(--shadow-emerald); }
+
+.event-tab-bg {
+  padding: 20px; position: relative; min-height: 160px;
+  background: linear-gradient(135deg, var(--magenta-deep) 0%, var(--violet) 60%, var(--bg-2) 100%);
+}
+.event-tab.emerald .event-tab-bg {
+  background: linear-gradient(135deg, #0A6B3D 0%, var(--gold) 55%, var(--bg-2) 100%);
+}
+.event-tab-overlay { position: absolute; inset: 0; background: rgba(11,7,18,0.55); }
+
+.event-tab-content { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.event-tab-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(0,0,0,0.45); font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--magenta-2); margin-bottom: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.event-tab.emerald .event-tab-badge { color: var(--emerald-2); }
+.event-tab-badge svg { width: 11px; height: 11px; }
+.event-tab h3 { color: #fff; font-size: 22px; font-weight: 800; }
+.event-tab-sub { color: rgba(255,255,255,0.75); font-size: 13px; margin-top: 2px; }
+.event-tab-monogram {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15);
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 16px; color: #fff;
+  flex-shrink: 0; backdrop-filter: blur(8px);
+}
+.event-tab-meta {
+  position: relative; padding: 14px 18px; background: var(--surface);
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid var(--border);
+}
+.event-tab-meta-left { display: flex; flex-direction: column; }
+.event-tab-meta-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-4); font-weight: 600; }
+.event-tab-meta-value { font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--ink); }
+.event-tab-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 999px;
+  background: var(--surface-3); color: var(--ink); font-size: 12px; font-weight: 700;
+  transition: background 0.2s;
+}
+.event-tab.active .event-tab-cta { background: #fff; color: #000; }
+.event-tab-cta svg { width: 13px; height: 13px; }
+
+/* Event detail header */
+.event-detail {
+  border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border);
+  position: relative; margin-bottom: 28px;
+}
+.event-detail-bg {
+  padding: 28px; position: relative;
+  background: linear-gradient(135deg, var(--magenta-deep) 0%, var(--violet) 50%, #1A0B2E 100%);
+}
+.event-detail.emerald .event-detail-bg {
+  background: linear-gradient(135deg, #0A6B3D 0%, var(--gold) 50%, #0E1F12 100%);
+}
+.event-detail-overlay { position: absolute; inset: 0; background: rgba(11,7,18,0.6); }
+.event-detail-content {
+  position: relative; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end;
+}
+@media (max-width: 720px) { .event-detail-content { grid-template-columns: 1fr; } }
+.event-detail-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 999px;
+  background: rgba(0,0,0,0.4); font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--magenta-2); border: 1px solid rgba(255,255,255,0.1);
+}
+.event-detail.emerald .event-detail-badge { color: var(--emerald-2); }
+.event-detail-badge svg { width: 12px; height: 12px; }
+.event-detail h3 { color: #fff; font-size: clamp(26px, 4vw, 36px); font-weight: 800; margin-top: 10px; }
+.event-detail-desc { color: rgba(255,255,255,0.85); font-size: 14px; margin-top: 10px; max-width: 600px; line-height: 1.6; }
+.event-detail-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 18px; color: rgba(255,255,255,0.9); font-size: 13px; }
+.event-detail-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.event-detail-meta svg { width: 14px; height: 14px; }
+.event-detail-artists { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.event-detail-artists span {
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+  font-size: 11px; color: rgba(255,255,255,0.9); font-weight: 500;
+}
+.event-detail-side {
+  background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius); padding: 16px; min-width: 180px; backdrop-filter: blur(8px);
+}
+.event-detail-side-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.6); font-weight: 600; }
+.event-detail-side-value { font-family: var(--font-display); font-size: 36px; font-weight: 800; color: #fff; line-height: 1; margin-top: 4px; }
+.event-detail-side-sub { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+.event-detail-side-divider { height: 1px; background: rgba(255,255,255,0.1); margin: 12px 0; }
+
+/* ============================================================
+   TICKET LISTING CARDS
+   ============================================================ */
+.listings { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 880px) { .listings { grid-template-columns: 1fr; } }
+
+.listing {
+  position: relative; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden; transition: all 0.2s;
+  display: flex; flex-direction: column;
+}
+.listing:hover { border-color: var(--border-strong); transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.listing-stripe { height: 4px; }
+.listing-stripe.vvip { background: linear-gradient(90deg, var(--gold), var(--magenta)); }
+.listing-stripe.vip { background: linear-gradient(90deg, var(--violet), var(--magenta)); }
+.listing-stripe.regular { background: linear-gradient(90deg, var(--emerald), var(--violet)); }
+
+.listing-body { padding: 18px 18px 16px; flex: 1; display: flex; flex-direction: column; }
+
+.listing-seller { display: flex; align-items: center; gap: 12px; }
+.seller-avatar {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: grid; place-items: center; flex-shrink: 0;
+  font-weight: 800; font-size: 14px; color: #fff;
+  font-family: var(--font-display);
+}
+.seller-name-row { display: flex; align-items: center; gap: 5px; }
+.seller-name { font-weight: 700; font-size: 14px; }
+.verified-tick { color: var(--gold); display: inline-flex; }
+.verified-tick svg { width: 14px; height: 14px; }
+.seller-meta { font-size: 11px; color: var(--ink-3); display: flex; align-items: center; gap: 5px; margin-top: 2px; flex-wrap: wrap; }
+.seller-meta .star { color: var(--gold); display: inline-flex; align-items: center; gap: 2px; }
+.seller-meta .star svg { width: 10px; height: 10px; }
+
+.tier-badge {
+  margin-left: auto; padding: 4px 10px; border-radius: 6px;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.tier-badge.vvip { background: linear-gradient(135deg, var(--gold), var(--magenta)); color: #1a0a08; }
+.tier-badge.vip { background: linear-gradient(135deg, var(--violet), var(--magenta)); color: #fff; }
+.tier-badge.regular { background: linear-gradient(135deg, var(--emerald), var(--violet)); color: #fff; }
+
+.listing-seat {
+  margin-top: 14px; padding: 12px; border-radius: var(--radius-sm);
+  background: var(--bg-2); border: 1px solid var(--border);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.seat-cell-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-4); font-weight: 600; }
+.seat-cell-value { font-size: 13px; font-weight: 600; margin-top: 2px; }
+
+.listing-notes { margin-top: 12px; font-size: 12px; color: var(--ink-3); font-style: italic; padding-left: 10px; border-left: 2px solid var(--border-strong); }
+
+.listing-meta {
+  display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; font-size: 11px; color: var(--ink-3);
+}
+.listing-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.listing-meta svg { width: 11px; height: 11px; }
+.listing-meta .hot { color: var(--magenta-2); }
+.listing-meta .time { color: var(--gold-2); }
+
+.listing-footer {
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+}
+.price-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-4); font-weight: 600; }
+.price-value { font-family: var(--font-display); font-size: 24px; font-weight: 800; margin-top: 2px; line-height: 1; }
+
+.buy-btn {
+  padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 13px;
+  color: #fff; transition: all 0.2s;
+  background: linear-gradient(135deg, var(--magenta), var(--violet));
+}
+.buy-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-magenta); }
+.buy-btn.emerald { background: linear-gradient(135deg, var(--emerald), #0E8E50); }
+.buy-btn.emerald:hover { box-shadow: var(--shadow-emerald); }
+
+/* Hot badge */
+.listing-hot {
+  position: absolute; top: 14px; right: 14px;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 9px; border-radius: 6px; font-size: 10px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  background: var(--crimson); color: #fff;
+  box-shadow: 0 4px 12px rgba(229,72,77,0.4);
+}
+.listing-hot svg { width: 10px; height: 10px; }
+
+/* ============================================================
+   HOW IT WORKS
+   ============================================================ */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+@media (max-width: 880px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+.step {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 24px 20px;
+  position: relative; transition: all 0.2s;
+}
+.step:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+.step-num {
+  position: absolute; top: 20px; right: 20px;
+  font-family: var(--font-display); font-size: 36px; font-weight: 800;
+  color: rgba(255,255,255,0.06); line-height: 1;
+}
+.step-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: grid; place-items: center; margin-bottom: 16px;
+}
+.step-icon svg { width: 22px; height: 22px; }
+.step-icon.c1 { background: rgba(225,29,116,0.15); color: var(--magenta-2); }
+.step-icon.c2 { background: rgba(124,58,237,0.15); color: var(--violet-2); }
+.step-icon.c3 { background: rgba(245,181,68,0.15); color: var(--gold-2); }
+.step-icon.c4 { background: rgba(18,183,106,0.15); color: var(--emerald-2); }
+.step h4 { font-size: 17px; font-weight: 700; }
+.step p { font-size: 13px; color: var(--ink-3); margin-top: 6px; line-height: 1.55; }
+
+/* ============================================================
+   SAFETY SECTION
+   ============================================================ */
+.safety { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.safety-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 880px) { .safety-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .safety-grid { grid-template-columns: 1fr; } }
+
+.safety-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  transition: all 0.2s;
+}
+.safety-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+.safety-icon {
+  width: 44px; height: 44px; border-radius: 11px;
+  display: grid; place-items: center; margin-bottom: 14px;
+}
+.safety-icon svg { width: 20px; height: 20px; }
+.safety-icon.c1 { background: rgba(225,29,116,0.12); color: var(--magenta-2); }
+.safety-icon.c2 { background: rgba(124,58,237,0.12); color: var(--violet-2); }
+.safety-icon.c3 { background: rgba(245,181,68,0.12); color: var(--gold-2); }
+.safety-icon.c4 { background: rgba(18,183,106,0.12); color: var(--emerald-2); }
+.safety-card h4 { font-size: 15px; font-weight: 700; }
+.safety-card p { font-size: 13px; color: var(--ink-3); margin-top: 6px; line-height: 1.55; }
+
+.guarantee {
+  margin-top: 32px; border-radius: var(--radius-lg); overflow: hidden;
+  background: linear-gradient(135deg, rgba(18,183,106,0.12) 0%, rgba(124,58,237,0.08) 50%, rgba(225,29,116,0.12) 100%);
+  border: 1px solid rgba(18,183,106,0.3); padding: 28px;
+  display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center;
+}
+@media (max-width: 720px) { .guarantee { grid-template-columns: 1fr; text-align: center; } }
+.guarantee-icon {
+  width: 64px; height: 64px; border-radius: 16px;
+  background: linear-gradient(135deg, var(--emerald), #0E8E50);
+  display: grid; place-items: center; color: #fff;
+  box-shadow: var(--shadow-emerald);
+}
+.guarantee-icon svg { width: 32px; height: 32px; }
+.guarantee h3 { font-size: 22px; font-weight: 800; }
+.guarantee p { font-size: 14px; color: var(--ink-2); margin-top: 6px; line-height: 1.55; }
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq-wrap { max-width: 820px; margin: 0 auto; }
+.faq-list { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-item:last-child { border-bottom: none; }
+.faq-q {
+  width: 100%; text-align: left; padding: 18px 22px;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  font-weight: 600; font-size: 15px; color: var(--ink);
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--magenta-2); }
+.faq-q-icon { width: 20px; height: 20px; flex-shrink: 0; color: var(--ink-3); transition: transform 0.25s; }
+.faq-item.open .faq-q-icon { transform: rotate(45deg); color: var(--magenta-2); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.faq-a-inner { padding: 0 22px 18px; color: var(--ink-3); font-size: 14px; line-height: 1.65; }
+
+.faq-cta {
+  margin-top: 28px; padding: 24px; border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(18,183,106,0.12), transparent);
+  border: 1px solid rgba(18,183,106,0.3);
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+@media (max-width: 600px) { .faq-cta { flex-direction: column; text-align: center; } }
+.faq-cta-left { display: flex; align-items: center; gap: 16px; }
+.faq-cta-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: var(--emerald); display: grid; place-items: center; color: #fff;
+  flex-shrink: 0;
+}
+.faq-cta-icon svg { width: 26px; height: 26px; }
+.faq-cta h4 { font-size: 17px; font-weight: 700; }
+.faq-cta p { font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer { background: #070410; border-top: 1px solid var(--border); margin-top: 80px; }
+.footer-cta {
+  padding: 36px 0; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.footer-cta h3 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; }
+.footer-cta p { font-size: 14px; color: var(--ink-3); margin-top: 4px; }
+
+.footer-main { padding: 56px 0 32px; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 32px; }
+@media (max-width: 880px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
+@media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
+
+.footer-brand .brand { margin-bottom: 14px; }
+.footer-brand p { font-size: 13px; color: var(--ink-3); max-width: 280px; line-height: 1.6; }
+.footer-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.footer-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 10px; font-weight: 600;
+  border: 1px solid;
+}
+.footer-badge svg { width: 11px; height: 11px; }
+.footer-badge.emerald { color: var(--emerald-2); border-color: rgba(18,183,106,0.3); background: rgba(18,183,106,0.08); }
+.footer-badge.violet { color: var(--violet-2); border-color: rgba(124,58,237,0.3); background: rgba(124,58,237,0.08); }
+.footer-badge.gold { color: var(--gold-2); border-color: rgba(245,181,68,0.3); background: rgba(245,181,68,0.08); }
+
+.footer-col h5 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink); margin-bottom: 14px; }
+.footer-col ul li { margin-bottom: 9px; }
+.footer-col ul li a { font-size: 13px; color: var(--ink-3); transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--ink); }
+
+.footer-contact {
+  padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.footer-contact-left { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; }
+.footer-contact-left a { display: inline-flex; align-items: center; gap: 6px; }
+.footer-contact-left a:hover { color: var(--emerald-2); }
+.footer-contact-left svg { width: 14px; height: 14px; }
+.footer-socials { display: flex; gap: 8px; }
+.footer-social {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border);
+  display: grid; place-items: center; color: var(--ink-3); transition: all 0.2s;
+}
+.footer-social:hover { color: var(--ink); background: var(--surface-2); border-color: var(--border-strong); }
+.footer-social svg { width: 16px; height: 16px; }
+
+.footer-legal {
+  padding: 20px 0; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  font-size: 12px; color: var(--ink-4);
+}
+
+/* ============================================================
+   WHATSAPP FAB
+   ============================================================ */
+.whatsapp-fab {
+  position: fixed; bottom: 24px; right: 24px; z-index: 90;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 14px;
+}
+.whatsapp-popup {
+  width: 320px; max-width: calc(100vw - 48px);
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.9) translateY(10px); opacity: 0;
+  transform-origin: bottom right; pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.whatsapp-popup.open { transform: scale(1) translateY(0); opacity: 1; pointer-events: auto; }
+.whatsapp-popup-header {
+  padding: 14px 16px; background: linear-gradient(135deg, #0E8E50, var(--emerald));
+  display: flex; align-items: center; justify-content: space-between;
+}
+.whatsapp-popup-header-left { display: flex; align-items: center; gap: 10px; }
+.whatsapp-popup-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.2); display: grid; place-items: center;
+}
+.whatsapp-popup-avatar svg { width: 18px; height: 18px; color: #fff; }
+.whatsapp-popup-name { color: #fff; font-weight: 700; font-size: 14px; }
+.whatsapp-popup-status { color: rgba(255,255,255,0.85); font-size: 11px; display: inline-flex; align-items: center; gap: 5px; }
+.whatsapp-popup-status::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 0 rgba(255,255,255,0.7); animation: ping 1.8s infinite;
+}
+.whatsapp-popup-close { color: #fff; padding: 4px; opacity: 0.8; }
+.whatsapp-popup-close:hover { opacity: 1; }
+.whatsapp-popup-close svg { width: 16px; height: 16px; }
+.whatsapp-popup-body { padding: 16px; }
+.whatsapp-popup-msg {
+  background: rgba(18,183,106,0.08); border: 1px solid rgba(18,183,106,0.2);
+  border-radius: 12px 12px 12px 2px; padding: 10px 12px; font-size: 13px; color: var(--ink-2);
+  line-height: 1.5;
+}
+.whatsapp-popup-quick { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.whatsapp-popup-quick a {
+  display: block; padding: 9px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 12px; color: var(--ink-2); transition: all 0.15s;
+}
+.whatsapp-popup-quick a:hover { background: var(--surface-3); border-color: var(--emerald); color: var(--ink); }
+.whatsapp-popup-cta {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 12px; padding: 10px; border-radius: 999px;
+  background: var(--emerald); color: #fff; font-weight: 700; font-size: 13px;
+  transition: background 0.2s;
+}
+.whatsapp-popup-cta:hover { background: var(--emerald-2); }
+.whatsapp-popup-cta svg { width: 16px; height: 16px; }
+.whatsapp-popup-number { text-align: center; font-size: 10px; color: var(--ink-4); margin-top: 8px; }
+
+.whatsapp-btn {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--emerald); color: #fff;
+  display: grid; place-items: center;
+  box-shadow: 0 8px 24px rgba(18,183,106,0.5);
+  transition: all 0.2s; position: relative;
+}
+.whatsapp-btn:hover { background: var(--emerald-2); transform: scale(1.05); }
+.whatsapp-btn::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid var(--emerald-2); animation: ring 2s infinite;
+}
+@keyframes ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.whatsapp-btn svg { width: 30px; height: 30px; }
+.whatsapp-btn .badge {
+  position: absolute; top: -2px; right: -2px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--magenta); color: #fff;
+  display: grid; place-items: center; font-size: 10px; font-weight: 800;
+  border: 2px solid var(--bg);
+}
+
+/* ============================================================
+   CHECKOUT MODAL
+   ============================================================ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(7,4,16,0.78); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; padding: 16px;
+  opacity: 0; transition: opacity 0.25s;
+}
+.modal-overlay.open { display: flex; opacity: 1; }
+.modal {
+  width: 100%; max-width: 600px; max-height: 92vh;
+  background: var(--bg-2); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl); overflow: hidden;
+  display: flex; flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.95) translateY(10px); opacity: 0;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.modal-overlay.open .modal { transform: scale(1) translateY(0); opacity: 1; }
+
+.modal-header {
+  position: relative; padding: 18px 20px; border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(225,29,116,0.15), rgba(124,58,237,0.15), rgba(18,183,106,0.15));
+}
+.modal-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.modal-header-left { display: flex; align-items: center; gap: 10px; }
+.modal-header-icon {
+  width: 38px; height: 38px; border-radius: 11px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: grid; place-items: center; color: var(--magenta-2);
+}
+.modal-header-icon svg { width: 18px; height: 18px; }
+.modal-header-title { font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 1.2; }
+.modal-header-ref { font-size: 11px; color: var(--ink-3); font-family: monospace; margin-top: 2px; }
+.modal-close {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--surface-2); color: var(--ink-3);
+  display: grid; place-items: center; transition: all 0.15s;
+}
+.modal-close:hover { background: var(--surface-3); color: var(--ink); }
+.modal-close svg { width: 16px; height: 16px; }
+
+/* Stepper */
+.stepper { padding: 14px 20px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; }
+.step-node { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
+.step-circle {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 11px; font-weight: 800;
+  background: var(--surface-2); color: var(--ink-3); border: 1px solid var(--border);
+  transition: all 0.25s;
+}
+.step-node.active .step-circle {
+  background: linear-gradient(135deg, var(--magenta), var(--violet)); color: #fff; border-color: transparent;
+}
+.step-node.done .step-circle { background: var(--emerald); color: #fff; border-color: transparent; }
+.step-node.done .step-circle svg { width: 14px; height: 14px; }
+.step-label { font-size: 10px; color: var(--ink-3); font-weight: 600; }
+.step-node.active .step-label { color: var(--ink); }
+.step-line { flex: 1; height: 2px; background: var(--border); margin: 0 8px; position: relative; top: -10px; }
+.step-line.done { background: var(--emerald); }
+
+/* Modal body */
+.modal-body { padding: 22px 20px; overflow-y: auto; flex: 1; }
+.modal-body::-webkit-scrollbar { width: 6px; }
+.modal-body::-webkit-scrollbar-track { background: transparent; }
+.modal-body::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+.modal-step { display: none; animation: fadeSlide 0.3s ease; }
+.modal-step.active { display: block; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: translateX(0); } }
+
+/* Step 1 - details */
+.checkout-event-card {
+  border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); position: relative;
+}
+.checkout-event-card-bg { padding: 14px; position: relative; }
+.checkout-event-card-bg.magenta { background: linear-gradient(135deg, var(--magenta-deep), var(--violet)); }
+.checkout-event-card-bg.emerald { background: linear-gradient(135deg, #0A6B3D, var(--gold)); }
+.checkout-event-card-overlay { position: absolute; inset: 0; background: rgba(11,7,18,0.55); }
+.checkout-event-card-content { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.checkout-event-card-date { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.7); font-weight: 600; }
+.checkout-event-card-name { font-family: var(--font-display); font-size: 18px; font-weight: 800; color: #fff; margin-top: 2px; }
+.checkout-event-card-sub { font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 2px; }
+
+.checkout-detail-block {
+  margin-top: 16px; padding: 14px; border-radius: var(--radius-sm);
+  background: var(--surface); border: 1px solid var(--border);
+}
+.checkout-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.checkout-detail-grid .seat-cell-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-4); font-weight: 600; }
+.checkout-detail-grid .seat-cell-value { font-size: 13px; font-weight: 600; margin-top: 2px; }
+
+.checkout-seller { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--border); gap: 12px; }
+.checkout-seller-left { display: flex; align-items: center; gap: 10px; }
+.checkout-seller-avatar { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #fff; font-family: var(--font-display); }
+.checkout-seller-name { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+.checkout-seller-meta { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+
+.qty-row { margin-top: 18px; }
+.qty-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 600; margin-bottom: 8px; display: block; }
+.qty-control { display: flex; align-items: center; gap: 10px; }
+.qty-btn {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: 20px; font-weight: 700; color: var(--ink);
+  display: grid; place-items: center; transition: all 0.15s;
+}
+.qty-btn:hover { background: var(--surface-2); border-color: var(--magenta); }
+.qty-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.qty-value {
+  width: 56px; height: 40px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border);
+  display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 18px;
+}
+.qty-hint { font-size: 12px; color: var(--ink-3); margin-left: 6px; }
+
+.checkout-total {
+  margin-top: 18px; padding: 16px; border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(225,29,116,0.08), rgba(124,58,237,0.08));
+  border: 1px solid rgba(225,29,116,0.2);
+}
+.checkout-total-row { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; }
+.checkout-total-row.muted { color: var(--ink-3); }
+.checkout-total-row.free { color: var(--emerald-2); font-weight: 600; }
+.checkout-total-row.total { font-weight: 700; font-size: 16px; padding-top: 10px; margin-top: 8px; border-top: 1px solid var(--border); }
+.checkout-total-row.total .price { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--magenta-2); }
+
+.checkout-trust { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; font-size: 11px; color: var(--ink-3); }
+.checkout-trust span { display: inline-flex; align-items: center; gap: 5px; }
+.checkout-trust svg { width: 12px; height: 12px; }
+
+.modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+.modal-actions .btn { flex: 1; }
+
+/* Step 2 - form */
+.form-step-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+.form-step-sub { font-size: 13px; color: var(--ink-3); margin-top: 4px; line-height: 1.5; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+@media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+.form-field { display: flex; flex-direction: column; }
+.form-field.full { grid-column: 1 / -1; }
+.form-label { font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+.form-label .req { color: var(--magenta-2); }
+.form-hint { font-size: 11px; color: var(--ink-4); margin-top: 5px; }
+.form-input, .form-textarea {
+  padding: 11px 14px; border-radius: var(--radius-sm);
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--ink); font-size: 14px; transition: border 0.15s;
+  width: 100%;
+}
+.form-input:focus, .form-textarea:focus { outline: none; border-color: var(--magenta); }
+.form-input.error { border-color: var(--crimson); }
+.form-textarea { min-height: 80px; resize: none; line-height: 1.5; }
+.form-error { font-size: 11px; color: var(--crimson); margin-top: 5px; }
+
+.terms-box {
+  margin-top: 16px; padding: 12px; border-radius: var(--radius-sm);
+  background: var(--surface); border: 1px solid var(--border);
+  display: flex; gap: 10px; align-items: flex-start; cursor: pointer;
+}
+.terms-box:hover { background: var(--surface-2); }
+.terms-checkbox {
+  width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0; margin-top: 1px;
+  border: 2px solid var(--border-strong); background: var(--surface-2);
+  display: grid; place-items: center; transition: all 0.15s;
+}
+.terms-checkbox.checked { background: var(--magenta); border-color: var(--magenta); }
+.terms-checkbox.checked svg { width: 11px; height: 11px; color: #fff; display: block; }
+.terms-checkbox svg { display: none; }
+.terms-text { font-size: 12px; color: var(--ink-3); line-height: 1.55; }
+.terms-text a { color: var(--magenta-2); text-decoration: underline; }
+
+/* Step 3 - payment */
+.pay-hero {
+  padding: 16px; border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(18,183,106,0.08), transparent);
+  border: 1px solid rgba(18,183,106,0.3); position: relative; overflow: hidden;
+}
+.pay-hero-glow { position: absolute; top: -40px; right: -40px; width: 140px; height: 140px; border-radius: 50%; background: rgba(18,183,106,0.2); filter: blur(40px); }
+.pay-row { position: relative; margin-top: 14px; }
+.pay-row:first-child { margin-top: 0; }
+.pay-row-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-4); font-weight: 600; margin-bottom: 6px; }
+.pay-row-value {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: var(--radius-sm);
+  background: rgba(0,0,0,0.4); border: 1px solid var(--border);
+  font-family: monospace; font-size: 22px; font-weight: 700; color: var(--emerald-2);
+  letter-spacing: 0.05em;
+}
+.pay-row-value.amount { font-family: var(--font-display); color: var(--gold-2); }
+.copy-btn {
+  width: 44px; height: 44px; border-radius: var(--radius-sm);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: grid; place-items: center; color: var(--ink-3); transition: all 0.15s; flex-shrink: 0;
+}
+.copy-btn:hover { background: var(--surface-3); color: var(--emerald-2); border-color: var(--emerald); }
+.copy-btn svg { width: 18px; height: 18px; }
+
+.pay-steps {
+  margin-top: 18px; padding: 16px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border);
+}
+.pay-steps-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 700; margin-bottom: 12px; }
+.pay-steps ol { display: flex; flex-direction: column; gap: 10px; }
+.pay-steps li { display: flex; gap: 10px; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.pay-steps li .num {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  background: rgba(18,183,106,0.15); color: var(--emerald-2);
+  display: grid; place-items: center; font-size: 11px; font-weight: 800;
+}
+.pay-steps li b { color: var(--ink); font-weight: 600; }
+.pay-steps li code { background: var(--surface-2); padding: 1px 6px; border-radius: 4px; font-family: monospace; font-size: 12px; color: var(--emerald-2); }
+
+.pay-warn {
+  margin-top: 16px; padding: 12px; border-radius: var(--radius-sm);
+  background: rgba(245,181,68,0.08); border: 1px solid rgba(245,181,68,0.25);
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.pay-warn svg { width: 16px; height: 16px; color: var(--gold-2); flex-shrink: 0; margin-top: 1px; }
+.pay-warn p { font-size: 12px; color: rgba(245,181,68,0.9); line-height: 1.5; }
+
+.pay-help { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; font-size: 12px; }
+.pay-help a { color: var(--emerald-2); display: inline-flex; align-items: center; gap: 5px; }
+.pay-help a:hover { text-decoration: underline; }
+.pay-help svg { width: 13px; height: 13px; }
+
+/* Step 4 - confirm */
+.confirm-icon-wrap { text-align: center; padding: 8px 0 4px; }
+.confirm-icon {
+  width: 80px; height: 80px; border-radius: 50%; margin: 0 auto;
+  background: linear-gradient(135deg, var(--emerald), #0E8E50);
+  display: grid; place-items: center; color: #fff;
+  box-shadow: var(--shadow-emerald);
+  animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+.confirm-icon svg { width: 40px; height: 40px; }
+.confirm-title { font-family: var(--font-display); font-size: 24px; font-weight: 800; text-align: center; margin-top: 16px; }
+.confirm-sub { font-size: 13px; color: var(--ink-3); text-align: center; margin-top: 6px; line-height: 1.5; }
+.confirm-sub b { color: var(--ink); }
+
+.receipt {
+  margin-top: 20px; border-radius: var(--radius); border: 1px solid var(--border);
+  background: var(--surface); position: relative; overflow: hidden;
+}
+.receipt-notch-l, .receipt-notch-r {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--bg-2); border: 1px solid var(--border);
+}
+.receipt-notch-l { left: -12px; }
+.receipt-notch-r { right: -12px; }
+.receipt-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 18px; border-bottom: 1px dashed var(--border);
+}
+.receipt-head-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-4); font-weight: 600; }
+.receipt-head-value { font-family: monospace; font-size: 13px; font-weight: 700; margin-top: 2px; }
+.receipt-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--emerald-2); }
+.receipt-status svg { width: 12px; height: 12px; }
+.receipt-body { padding: 14px 18px; }
+.receipt-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 13px; }
+.receipt-row .label { color: var(--ink-3); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+.receipt-row .val { font-weight: 500; text-align: right; }
+.receipt-total {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 18px; border-top: 1px dashed var(--border);
+}
+.receipt-total .label { font-weight: 700; font-size: 14px; }
+.receipt-total .val { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--emerald-2); }
+
+.confirm-next {
+  margin-top: 16px; padding: 14px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border);
+}
+.confirm-next-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 700; margin-bottom: 10px; }
+.confirm-next ul { display: flex; flex-direction: column; gap: 8px; }
+.confirm-next li { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.confirm-next li svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px; }
+.confirm-next li svg.c1 { color: var(--magenta-2); }
+.confirm-next li svg.c2 { color: var(--emerald-2); }
+.confirm-next li svg.c3 { color: var(--violet-2); }
+
+/* Toast */
+.toast-wrap { position: fixed; top: 20px; right: 20px; z-index: 300; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  padding: 12px 16px; border-radius: var(--radius-sm);
+  background: var(--surface-2); border: 1px solid var(--border-strong);
+  font-size: 13px; color: var(--ink); box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: 10px;
+  transform: translateX(120%); transition: transform 0.3s;
+}
+.toast.show { transform: translateX(0); }
+.toast.success { border-left: 3px solid var(--emerald); }
+.toast svg { width: 16px; height: 16px; color: var(--emerald-2); }
+
+/* Helpers */
+.hidden { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .ticker-track { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     SVG ICON DEFS (reusable)
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/>
+    <path d="M12 6v12" stroke-dasharray="2 3"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.3l6.5-.9z"/></symbol>
+  <symbol id="i-verified" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l2.2 1.6 2.7-.3 1.1 2.5 2.5 1.1-.3 2.7 1.6 2.2-1.6 2.2.3 2.7-2.5 1.1-1.1 2.5-2.7-.3L12 22.5l-2.2-1.6-2.7.3-1.1-2.5-2.5-1.1.3-2.7L2.2 12l1.6-2.2-.3-2.7 2.5-1.1L7.1 3.5l2.7.3z"/><path d="M8.5 12l2.3 2.3 4.7-4.7" stroke="#0a0612" stroke-width="2.2" fill="none"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 8.5-8 11-4.6-2.5-8-6-8-11V5z"/><path d="M8.5 12l2.3 2.3 4.7-4.7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0"/><path d="M12 17v4M9 21h6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12A7 7 0 0 0 5 10c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.8.7.8-2.7-.2-.3a8.2 8.2 0 1 1 6.8 3.7z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 5l-7 7 7 7"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.7 5.3L19 9l-5.3 1.7L12 16l-1.7-5.3L5 9l5.3-1.7z"/><path d="M19 14l.9 2.8L22.7 18l-2.8.9L19 22l-.9-3.1L15.3 18l2.8-1.2z" opacity="0.7"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3-1 5-2.5 6.5C8 10 7 11.5 7 14a5 5 0 0 0 10 0c0-2-.8-3.8-2-5 .3 1.2-.2 2.3-1 2.7.5-2.5-1-5-2-9.7z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c2.5.3 5 1.8 5 4.5"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v6M18 9v6"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/><path d="M20 19a4 4 0 0 1-4 4h-3"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14.5L7 22l5-2.5L17 22l-2-7.5"/><path d="M12 6.5l1 2 2 .2-1.5 1.4.4 2L12 11.1 10.1 12l.4-2L9 8.6l2-.2z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h13l-3-3M21 16H8l3 3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 12.5h11L21 8H6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.3 1.6 3.7 3.9 4v3c-1.4 0-2.8-.4-3.9-1.1V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3z"/></symbol>
+  <symbol id="i-twitter" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-7 8 8 10h-6.2l-4.8-6.3L4.4 21H1.4l7.4-8.5L1 3h6.3l4.3 5.7zm-1 16h1.7L7.6 4.8H5.8z"/></symbol>
+  <symbol id="i-mpesa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M7 6h10M7 18h10"/><circle cx="12" cy="14.5" r="2"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+</defs>
+</svg>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand">
+      <div class="brand-mark"><svg><use href="#i-swap"/></svg></div>
+      <div class="brand-text">
+        <span class="brand-name">Tikiti<span class="gradient-text">Xchange</span></span>
+        <span class="brand-sub">Kenya's Official Resale Market</span>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="#events">Events</a>
+      <a href="#how">How it works</a>
+      <a href="#safety">Safety</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <span class="verified-pill"><svg><use href="#i-shield"/></svg> Verified Sellers</span>
+      <a href="#events" class="btn btn-primary btn-sm"><svg style="width:14px;height:14px"><use href="#i-bolt"/></svg> Buy Tickets</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#events">Events</a>
+    <a href="#how">How it works</a>
+    <a href="#safety">Safety</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="container hero-inner">
+    <div class="live-pill"><span class="live-dot"></span> Live marketplace · 20 tickets available now</div>
+    <h1 class="h1">Can't make the show? <span class="gradient-text">Pass it on.</span> <span class="gradient-text-emerald">Lock it in.</span></h1>
+    <p class="lead">Kenya's official resale market for <strong style="color:var(--ink)">SOL FEST</strong> (Sauti Sol · 19 Dec fanzshow) and <strong style="color:var(--ink)">DETTY DEZEMBA: KOLA KOPIA</strong> (Wizkid · 12 Dec). Buy from verified sellers, pay by M-Pesa, get your e-ticket in minutes.</p>
+    <div class="hero-cta">
+      <a href="#events" class="btn btn-primary btn-lg"><svg style="width:16px;height:16px"><use href="#i-bolt"/></svg> Browse tickets</a>
+      <a href="#" id="heroWhatsapp" class="btn btn-ghost btn-lg" target="_blank" rel="noopener"><svg style="width:16px;height:16px;color:var(--emerald-2)"><use href="#i-whatsapp"/></svg> Chat support</a>
+    </div>
+    <div class="hero-trust">
+      <span><svg class="c-emerald"><use href="#i-shield"/></svg> Buyer Protection</span>
+      <span><svg class="c-gold"><use href="#i-bolt"/></svg> Instant M-Pesa</span>
+      <span><svg class="c-magenta"><use href="#i-sparkles"/></svg> Verified Sellers</span>
+      <span><svg class="c-violet"><use href="#i-ticket"/></svg> E-ticket transfer</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-icon"><svg><use href="#i-ticket"/></svg></div><div class="stat-value">20</div><div class="stat-label">Active Listings</div></div>
+      <div class="stat"><div class="stat-icon" style="background:rgba(18,183,106,0.12);color:var(--emerald-2)"><svg><use href="#i-shield"/></svg></div><div class="stat-value">7</div><div class="stat-label">Verified Sellers</div></div>
+      <div class="stat"><div class="stat-icon" style="background:rgba(124,58,237,0.12);color:var(--violet-2)"><svg><use href="#i-users"/></svg></div><div class="stat-value">2.4K</div><div class="stat-label">Happy Buyers</div></div>
+      <div class="stat"><div class="stat-icon" style="background:rgba(245,181,68,0.12);color:var(--gold-2)"><svg><use href="#i-star"/></svg></div><div class="stat-value">4.8★</div><div class="stat-label">Avg. Rating</div></div>
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EVENTS
+     ============================================================ -->
+<section class="section" id="events">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow magenta"><svg style="width:11px;height:11px"><use href="#i-fire"/></svg> Live This December</div>
+      <h2 class="h2" style="margin-top:14px">Two stages. <span class="gradient-text">One marketplace.</span></h2>
+      <p class="lead">Pick your event, browse verified resale tickets from real fans, and check out in under two minutes with M-Pesa.</p>
+    </div>
+
+    <div class="event-tabs" id="eventTabs">
+      <!-- Tabs rendered by JS -->
+    </div>
+
+    <div id="eventDetail"></div>
+    <div class="listings" id="listings"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HOW IT WORKS
+     ============================================================ -->
+<section class="section" id="how" style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow violet"><svg style="width:11px;height:11px"><use href="#i-bolt"/></svg> How It Works</div>
+      <h2 class="h2" style="margin-top:14px">From listing to gate in <span class="gradient-text">under 4 minutes</span></h2>
+      <p class="lead">No sign-ups, no DMs, no "send me money first." Every transaction is shielded by escrow and buyer protection.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <div class="step-icon c1"><svg><use href="#i-ticket"/></svg></div>
+        <h4>Pick your ticket</h4>
+        <p>Browse verified resale tickets for SOL FEST or KOLA KOPIA. Compare tiers, sections, seats and seller ratings.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <div class="step-icon c2"><svg><use href="#i-cart"/></svg></div>
+        <h4>Enter your details</h4>
+        <p>Tell us who's collecting at the gate — full name, ID number, M-Pesa phone and email. Takes 30 seconds.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <div class="step-icon c3"><svg><use href="#i-bolt"/></svg></div>
+        <h4>Pay by M-Pesa</h4>
+        <p>Send money to our Paybill using your unique account number. Funds are held in escrow — never sent direct to the seller.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">04</span>
+        <div class="step-icon c4"><svg><use href="#i-shield"/></svg></div>
+        <h4>Get your e-ticket</h4>
+        <p>The moment M-Pesa confirms, your e-ticket lands on your phone. Bring your ID to the gate, walk in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SAFETY
+     ============================================================ -->
+<section class="section safety" id="safety">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow emerald"><svg style="width:11px;height:11px"><use href="#i-shield"/></svg> Trust &amp; Safety</div>
+      <h2 class="h2" style="margin-top:14px">We built this so you <span class="gradient-text-emerald">never get scammed</span></h2>
+      <p class="lead">Ticket resale in Kenya has a reputation problem. TikitiXchange fixes it with escrow, ID verification and a 100% refund guarantee.</p>
+    </div>
+    <div class="safety-grid">
+      <div class="safety-card">
+        <div class="safety-icon c1"><svg><use href="#i-shield"/></svg></div>
+        <h4>Buyer Protection Guarantee</h4>
+        <p>If a seller fails to deliver a valid ticket after you've paid, we refund 100% — no questions, no chasing.</p>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon c2"><svg><use href="#i-lock"/></svg></div>
+        <h4>Escrow-secured M-Pesa</h4>
+        <p>Your payment sits in escrow until your e-ticket lands. Sellers only get paid once you confirm receipt.</p>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon c3"><svg><use href="#i-verified"/></svg></div>
+        <h4>ID-verified sellers</h4>
+        <p>Every seller above 5 sales submits a Kenyan ID and selfie. Look for the gold verified tick.</p>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon c4"><svg><use href="#i-mpesa"/></svg></div>
+        <h4>M-Pesa only</h4>
+        <p>We don't accept cards, P2P cash or crypto. Every shilling moves through Safaricom M-Pesa — traceable and reversible.</p>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon c1"><svg><use href="#i-bolt"/></svg></div>
+        <h4>Instant e-ticket delivery</h4>
+        <p>Most tickets arrive within 2 minutes of payment confirmation — direct to your M-Pesa phone and email.</p>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon c4"><svg><use href="#i-headset"/></svg></div>
+        <h4>24/7 WhatsApp support</h4>
+        <p>Real humans on <span id="safetyWhatsappNum">+254 712 345 678</span> from 6am to midnight, with overnight auto-triage for urgent issues.</p>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon c3"><svg><use href="#i-award"/></svg></div>
+        <h4>Seller ratings &amp; reviews</h4>
+        <p>Every seller has a public rating, response time and sales count. New sellers cap at 2 tickets until they build trust.</p>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon c2"><svg><use href="#i-globe"/></svg></div>
+        <h4>Built for Kenyan concerts</h4>
+        <p>Local venues, local payment rails, local support. We know Kasarani gate B from Uhuru Gardens gate D.</p>
+      </div>
+    </div>
+    <div class="guarantee">
+      <div class="guarantee-icon"><svg><use href="#i-shield"/></svg></div>
+      <div>
+        <h3>100% Money-Back Guarantee</h3>
+        <p>Pay by M-Pesa, get your e-ticket, walk in. If anything goes wrong on our end and we can't deliver — you get every shilling back within 24 hours.</p>
+      </div>
+      <a href="#events" class="btn btn-emerald">Browse safe tickets</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow gold"><svg style="width:11px;height:11px"><use href="#i-sparkles"/></svg> FAQ</div>
+      <h2 class="h2" style="margin-top:14px">Questions? <span class="gradient-text-magenta" style="background:linear-gradient(135deg,var(--magenta-2),var(--violet-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">We've got answers.</span></h2>
+      <p class="lead">Can't find what you need? Our WhatsApp support team replies in under 5 minutes.</p>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-list" id="faqList"></div>
+      <div class="faq-cta">
+        <div class="faq-cta-left">
+          <div class="faq-cta-icon"><svg><use href="#i-whatsapp"/></svg></div>
+          <div>
+            <h4>Still stuck?</h4>
+            <p>Our team replies in under 5 minutes, 6am–midnight daily.</p>
+          </div>
+        </div>
+        <a href="#" id="faqWhatsapp" class="btn btn-emerald" target="_blank" rel="noopener"><svg style="width:15px;height:15px"><use href="#i-whatsapp"/></svg> WhatsApp Support</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta">
+      <div>
+        <h3>Ready to lock in your <span class="gradient-text">ticket?</span></h3>
+        <p>20 verified listings live now. Prices from KES 2,500.</p>
+      </div>
+      <a href="#events" class="btn btn-primary btn-lg">Browse tickets now</a>
+    </div>
+    <div class="footer-main">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <div class="brand-mark"><svg><use href="#i-swap"/></svg></div>
+            <div class="brand-text">
+              <span class="brand-name">Tikiti<span class="gradient-text">Xchange</span></span>
+              <span class="brand-sub">Kenya's Official Resale Market</span>
+            </div>
+          </div>
+          <p>Kenya's official resale marketplace for concert tickets. Verified sellers, escrow-secured M-Pesa, instant e-ticket delivery.</p>
+          <div class="footer-badges">
+            <span class="footer-badge emerald"><svg><use href="#i-shield"/></svg> Buyer Protected</span>
+            <span class="footer-badge violet"><svg><use href="#i-lock"/></svg> Escrow Secured</span>
+            <span class="footer-badge gold"><svg><use href="#i-bolt"/></svg> Instant Delivery</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Events</h5>
+          <ul>
+            <li><a href="#events">SOL FEST — 19 Dec</a></li>
+            <li><a href="#events">KOLA KOPIA — 12 Dec</a></li>
+            <li><a href="#events">List my ticket</a></li>
+            <li><a href="#events">Group bookings</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Trust &amp; Safety</h5>
+          <ul>
+            <li><a href="#safety">Buyer Protection</a></li>
+            <li><a href="#safety">Escrow policy</a></li>
+            <li><a href="#safety">ID verification</a></li>
+            <li><a href="#safety">Report a seller</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Support</h5>
+          <ul>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#" id="footerWhatsapp1">WhatsApp us</a></li>
+            <li><a href="#">Track my order</a></li>
+            <li><a href="#">Refund policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About TikitiXchange</a></li>
+            <li><a href="#">Terms of service</a></li>
+            <li><a href="#">Privacy policy</a></li>
+            <li><a href="#">Partner with us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-contact">
+      <div class="footer-contact-left">
+        <a href="#" id="footerWhatsapp2"><svg style="color:var(--emerald-2)"><use href="#i-whatsapp"/></svg> <span id="footerWhatsappNum">+254 712 345 678</span></a>
+        <span style="color:var(--ink-4)">·</span>
+        <a href="mailto:support@tikitixchange.co.ke"><svg><use href="#i-mail"/></svg> support@tikitixchange.co.ke</a>
+      </div>
+      <div class="footer-socials">
+        <a href="#" class="footer-social" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+        <a href="#" class="footer-social" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>
+        <a href="#" class="footer-social" aria-label="Twitter"><svg style="width:14px;height:14px"><use href="#i-twitter"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>© 2026 TikitiXchange. Built in Nairobi 🇰🇪 for Kenya's concert scene.</p>
+      <p>Not affiliated with SOL FEST, Sauti Sol, Wizkid or Detty Dezemba organizers.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     WHATSAPP FAB
+     ============================================================ -->
+<div class="whatsapp-fab">
+  <div class="whatsapp-popup" id="whatsappPopup">
+    <div class="whatsapp-popup-header">
+      <div class="whatsapp-popup-header-left">
+        <div class="whatsapp-popup-avatar"><svg><use href="#i-whatsapp"/></svg></div>
+        <div>
+          <div class="whatsapp-popup-name">TikitiXchange Support</div>
+          <div class="whatsapp-popup-status">Online now · replies in ~5 min</div>
+        </div>
+      </div>
+      <button class="whatsapp-popup-close" id="whatsappClose" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div class="whatsapp-popup-body">
+      <div class="whatsapp-popup-msg"><strong>Habari!</strong> 👋 How can we help with your ticket today? Tap a quick option below or type your own message.</div>
+      <div class="whatsapp-popup-quick" id="whatsappQuick"></div>
+      <a href="#" id="whatsappOpenFull" class="whatsapp-popup-cta" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg> Open WhatsApp chat</a>
+      <div class="whatsapp-popup-number" id="whatsappPopupNumber">Direct line: +254 712 345 678</div>
+    </div>
+  </div>
+  <button class="whatsapp-btn" id="whatsappFabBtn" aria-label="Open WhatsApp support">
+    <svg><use href="#i-whatsapp"/></svg>
+    <span class="badge">1</span>
+  </button>
+</div>
+
+<!-- ============================================================
+     CHECKOUT MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="checkoutOverlay" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-left">
+          <div class="modal-header-icon"><svg><use href="#i-ticket"/></svg></div>
+          <div>
+            <div class="modal-header-title" id="checkoutTitle">Secure Checkout</div>
+            <div class="modal-header-ref" id="checkoutRef">Ref: TX-000000</div>
+          </div>
+        </div>
+        <button class="modal-close" id="checkoutClose" aria-label="Close checkout"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <div class="stepper" style="margin-top:14px;border:none;padding:0">
+        <div class="step-node active" data-step="0"><div class="step-circle">1</div><div class="step-label">Review</div></div>
+        <div class="step-line" data-line="0"></div>
+        <div class="step-node" data-step="1"><div class="step-circle">2</div><div class="step-label">Your details</div></div>
+        <div class="step-line" data-line="1"></div>
+        <div class="step-node" data-step="2"><div class="step-circle">3</div><div class="step-label">M-Pesa</div></div>
+        <div class="step-line" data-line="2"></div>
+        <div class="step-node" data-step="3"><div class="step-circle">4</div><div class="step-label">Done</div></div>
+      </div>
+    </div>
+    <div class="modal-body" id="checkoutBody">
+      <!-- Step 1: Details -->
+      <div class="modal-step active" data-modal-step="0">
+        <div class="checkout-event-card">
+          <div class="checkout-event-card-bg" id="ce-bg">
+            <div class="checkout-event-card-overlay"></div>
+            <div class="checkout-event-card-content">
+              <div>
+                <div class="checkout-event-card-date" id="ce-date">SAT 19 DEC — FANZSHOW NIGHT</div>
+                <div class="checkout-event-card-name" id="ce-name">SOL FEST</div>
+                <div class="checkout-event-card-sub" id="ce-sub">Sauti Sol · Kasarani Stadium</div>
+              </div>
+              <span class="tier-badge" id="ce-tier">REGULAR</span>
+            </div>
+          </div>
+        </div>
+        <div class="checkout-detail-block">
+          <div class="checkout-detail-grid">
+            <div><div class="seat-cell-label">Section</div><div class="seat-cell-value" id="ce-section">Regular Green — Row 28</div></div>
+            <div><div class="seat-cell-label">Seats</div><div class="seat-cell-value" id="ce-seats">Seat 102</div></div>
+          </div>
+          <div class="checkout-seller">
+            <div class="checkout-seller-left">
+              <div class="checkout-seller-avatar" id="ce-seller-avatar">AM</div>
+              <div>
+                <div class="checkout-seller-name" id="ce-seller-name">Aisha Mohamed <span class="verified-tick" style="display:none"><svg><use href="#i-verified"/></svg></span></div>
+                <div class="checkout-seller-meta" id="ce-seller-meta">4.8★ · 58 sales · ~6min reply</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="qty-row">
+          <label class="qty-label">How many tickets? (max <span id="ce-max">1</span>)</label>
+          <div class="qty-control">
+            <button class="qty-btn" id="qtyMinus">−</button>
+            <div class="qty-value" id="qtyValue">1</div>
+            <button class="qty-btn" id="qtyPlus">+</button>
+            <span class="qty-hint" id="qtyHint">0 will remain after your purchase</span>
+          </div>
+        </div>
+        <div class="checkout-total">
+          <div class="checkout-total-row muted"><span><span id="ce-price-unit">KES 2,500</span> × <span id="ce-qty-display">1</span></span><span id="ce-subtotal">KES 2,500</span></div>
+          <div class="checkout-total-row free"><span>Platform service fee</span><span>FREE</span></div>
+          <div class="checkout-total-row total"><span>Total to pay</span><span class="price" id="ce-total">KES 2,500</span></div>
+        </div>
+        <div class="checkout-trust">
+          <span><svg class="c-emerald" style="color:var(--emerald-2)"><use href="#i-shield"/></svg> Buyer protection</span>
+          <span><svg style="color:var(--violet-2)"><use href="#i-lock"/></svg> Secured checkout</span>
+          <span><svg style="color:var(--gold-2)"><use href="#i-bolt"/></svg> Instant delivery</span>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary btn-block" id="step1Next">Continue to details <svg style="width:14px;height:14px"><use href="#i-arrow-right"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Step 2: Buyer details -->
+      <div class="modal-step" data-modal-step="1">
+        <h3 class="form-step-title">Buyer details</h3>
+        <p class="form-step-sub">Your e-ticket and M-Pesa confirmation will be sent here. Make sure the phone number is the one you'll pay from.</p>
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label">Full name (as on ID) <span class="req">*</span></label>
+            <input class="form-input" id="f-name" placeholder="e.g. John Mwangi" />
+          </div>
+          <div class="form-field">
+            <label class="form-label">National ID number <span class="req">*</span></label>
+            <input class="form-input" id="f-id" placeholder="e.g. 32105467" inputmode="numeric" />
+            <div class="form-hint">Used for ticket pickup at the gate</div>
+          </div>
+          <div class="form-field">
+            <label class="form-label">M-Pesa phone <span class="req">*</span></label>
+            <input class="form-input" id="f-phone" placeholder="0712 345 678" />
+            <div class="form-hint">Pay from &amp; receive ticket on this number</div>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Email <span class="req">*</span></label>
+            <input class="form-input" id="f-email" placeholder="you@example.com" type="email" />
+          </div>
+          <div class="form-field full">
+            <label class="form-label">Notes to seller (optional)</label>
+            <textarea class="form-textarea" id="f-notes" placeholder="e.g. Please WhatsApp me the e-ticket as soon as payment confirms."></textarea>
+          </div>
+        </div>
+        <div class="terms-box" id="termsBox">
+          <div class="terms-checkbox" id="termsCheck"><svg><use href="#i-check"/></svg></div>
+          <div class="terms-text">I confirm the details above are correct and agree to TikitiXchange's <a href="#faq">buyer terms</a>. I understand that tickets are released only after M-Pesa payment is confirmed, and that I'm protected by TikitiXchange Buyer Protection for this transaction.</div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-outline" id="step2Back"><svg style="width:14px;height:14px"><use href="#i-arrow-left"/></svg> Back</button>
+          <button class="btn btn-primary btn-block" id="step2Next"><svg style="width:14px;height:14px"><use href="#i-lock"/></svg> Continue to M-Pesa</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Payment -->
+      <div class="modal-step" data-modal-step="2">
+        <h3 class="form-step-title"><svg style="width:20px;height:20px;color:var(--emerald-2);vertical-align:-3px"><use href="#i-mpesa"/></svg> Pay via M-Pesa</h3>
+        <p class="form-step-sub">Send <strong id="pay-amount-text" style="color:var(--ink)">KES 2,500</strong> to the Paybill below. Your ticket is released the moment your payment confirms.</p>
+        <div class="pay-hero">
+          <div class="pay-hero-glow"></div>
+          <div class="pay-row">
+            <div class="pay-row-label">Step 1 · Paybill number</div>
+            <div style="display:flex;gap:10px">
+              <div class="pay-row-value" id="pay-paybill" style="flex:1">4069921</div>
+              <button class="copy-btn" data-copy="pay-paybill" aria-label="Copy paybill"><svg><use href="#i-copy"/></svg></button>
+            </div>
+          </div>
+          <div class="pay-row">
+            <div class="pay-row-label">Step 2 · Account number</div>
+            <div style="display:flex;gap:10px">
+              <div class="pay-row-value" id="pay-account" style="flex:1">TIKITIX</div>
+              <button class="copy-btn" data-copy="pay-account" aria-label="Copy account"><svg><use href="#i-copy"/></svg></button>
+            </div>
+          </div>
+          <div class="pay-row">
+            <div class="pay-row-label">Step 3 · Amount</div>
+            <div class="pay-row-value amount" id="pay-amount">KES 2,500</div>
+          </div>
+        </div>
+        <div class="pay-steps">
+          <div class="pay-steps-title">How to pay from your phone</div>
+          <ol>
+            <li><span class="num">1</span><span>Go to <b>M-PESA</b> → Lipa na M-Pesa → Paybill</span></li>
+            <li><span class="num">2</span><span>Enter <code id="ps-paybill">4069921</code> as the business number</span></li>
+            <li><span class="num">3</span><span>Enter <code id="ps-account">TIKITIX</code> as the account number</span></li>
+            <li><span class="num">4</span><span>Enter <code id="ps-amount">KES 2,500</code> and your M-Pesa PIN</span></li>
+            <li><span class="num">5</span><span>Come back here and tap "I've paid" — we'll verify and deliver your ticket instantly</span></li>
+          </ol>
+        </div>
+        <div class="pay-warn">
+          <svg><use href="#i-clock"/></svg>
+          <p>Your ticket is <strong>held for 15 minutes</strong>. If M-Pesa doesn't confirm in time, the listing goes back live and you'll need to start over.</p>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-outline" id="step3Back"><svg style="width:14px;height:14px"><use href="#i-arrow-left"/></svg> Back</button>
+          <button class="btn btn-emerald btn-block" id="step3Next"><svg style="width:14px;height:14px"><use href="#i-check"/></svg> I've paid — verify &amp; deliver</button>
+        </div>
+        <a href="#" id="payHelpWhatsapp" class="pay-help" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg> Paid but no confirmation? WhatsApp us with your ref</a>
+      </div>
+
+      <!-- Step 4: Confirm -->
+      <div class="modal-step" data-modal-step="3">
+        <div class="confirm-icon-wrap">
+          <div class="confirm-icon"><svg><use href="#i-check"/></svg></div>
+        </div>
+        <h3 class="confirm-title">Payment confirmed!</h3>
+        <p class="confirm-sub">Your ticket is on its way. We've sent the e-ticket + seller contact to <b id="conf-phone">0712345678</b> and <b id="conf-email">john@example.com</b>.</p>
+        <div class="receipt">
+          <div class="receipt-notch-l"></div>
+          <div class="receipt-notch-r"></div>
+          <div class="receipt-head">
+            <div>
+              <div class="receipt-head-label">Reference</div>
+              <div class="receipt-head-value" id="conf-ref">TX-000000</div>
+            </div>
+            <div style="text-align:right">
+              <div class="receipt-head-label">Status</div>
+              <div class="receipt-status"><svg><use href="#i-check"/></svg> CONFIRMED</div>
+            </div>
+          </div>
+          <div class="receipt-body" id="conf-body"></div>
+          <div class="receipt-total">
+            <span class="label">Total paid</span>
+            <span class="val" id="conf-total">KES 2,500</span>
+          </div>
+        </div>
+        <div class="confirm-next">
+          <div class="confirm-next-title">What happens next?</div>
+          <ul>
+            <li><svg class="c1"><use href="#i-sparkles"/></svg> E-ticket arrives on your phone within 2 minutes</li>
+            <li><svg class="c2"><use href="#i-whatsapp"/></svg> <span id="conf-seller">Aisha Mohamed</span> will WhatsApp you to confirm handover</li>
+            <li><svg class="c3"><use href="#i-shield"/></svg> Bring your ID (<span id="conf-id">32105467</span>) to the gate — that's your pickup reference</li>
+          </ul>
+        </div>
+        <div class="modal-actions">
+          <a href="#" id="confWhatsapp" class="btn btn-emerald" target="_blank" rel="noopener"><svg style="width:15px;height:15px"><use href="#i-whatsapp"/></svg> Confirm with seller</a>
+          <button class="btn btn-primary btn-block" id="step4Done">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* ============================================================
+   TIKITIXCHANGE — APP LOGIC
+   ============================================================ */
+
+/* ---------- CONFIG (EDIT HERE) ---------- */
+const CONFIG = {
+  mpesaPaybill: "4069921",        // <-- EDIT: your M-Pesa Paybill
+  mpesaAccount: "TIKITIX",        // <-- EDIT: your CONSTANT M-Pesa account number (every buyer uses this)
+  whatsappNumber: "254712345678", // <-- EDIT: WhatsApp number, intl format no +
+  whatsappDisplay: "+254 712 345 678",
+  supportEmail: "support@tikitixchange.co.ke",
+};
+
+function whatsappLink(msg) {
+  const text = encodeURIComponent(msg || "Hello TikitiXchange support! I need help with a ticket purchase.");
+  return `https://wa.me/${CONFIG.whatsappNumber}?text=${text}`;
+}
+
+/* ---------- DATA ---------- */
+const SELLERS = [
+  { id:"s1", name:"Brian Otieno", handle:"@brianO", initials:"BO", color:"linear-gradient(135deg,#E11D74,#7C3AED)", verified:true, rating:4.9, sales:47, responseMins:4, location:"Westlands, Nairobi" },
+  { id:"s2", name:"Wanjiru Kamau", handle:"@shiruK", initials:"WK", color:"linear-gradient(135deg,#F5B544,#E11D74)", verified:true, rating:5.0, sales:91, responseMins:2, location:"Karen, Nairobi" },
+  { id:"s3", name:"Kevin Mwangi", handle:"@kevM", initials:"KM", color:"linear-gradient(135deg,#12B76A,#F5B544)", verified:true, rating:4.7, sales:33, responseMins:9, location:"Rongai, Nakuru" },
+  { id:"s4", name:"Aisha Mohamed", handle:"@aishaM", initials:"AM", color:"linear-gradient(135deg,#7C3AED,#12B76A)", verified:true, rating:4.8, sales:58, responseMins:6, location:"Mombasa Road, Nairobi" },
+  { id:"s5", name:"Dennis Kiprotich", handle:"@dennoK", initials:"DK", color:"linear-gradient(135deg,#E11D74,#F5B544)", verified:false, rating:4.4, sales:12, responseMins:18, location:"Eldoret" },
+  { id:"s6", name:"Faith Nyambura", handle:"@faithN", initials:"FN", color:"linear-gradient(135deg,#12B76A,#7C3AED)", verified:true, rating:4.95, sales:124, responseMins:3, location:"Lavington, Nairobi" },
+  { id:"s7", name:"Tony Waithaka", handle:"@tonyW", initials:"TW", color:"linear-gradient(135deg,#F5B544,#7C3AED)", verified:true, rating:4.6, sales:27, responseMins:11, location:"Thika Road, Nairobi" },
+  { id:"s8", name:"Mercy Akinyi", handle:"@mercyA", initials:"MA", color:"linear-gradient(135deg,#E11D74,#12B76A)", verified:true, rating:4.85, sales:73, responseMins:5, location:"Kisumu" },
+];
+
+const EVENTS = [
+  {
+    id:"sol-fest", name:"SOL FEST", subtitle:"Fanzshow — 19th December",
+    headlineArtist:"Sauti Sol",
+    supportingArtists:["Bensoul","Okello Max","Nviiri the Storyteller","Gengetone All-Stars","Mbogi Genje","Boondocks Gang"],
+    genre:"Afro-Pop · Gengetone · Live Band",
+    dateLabel:"17 – 19 Dec 2026",
+    ticketDateLabel:"Sat 19 Dec — Fanzshow Night",
+    venue:"Kasarani Stadium", city:"Nairobi",
+    priceRange:"KES 2,500 – 3,500",
+    status:"SELLING FAST", accent:"magenta", monogram:"SOL",
+    description:"The continent's biggest Afro-pop spectacle. Sauti Sol close out the festival on the 19th with a once-in-a-lifetime fanzshow — full live band, surprise gengetone cameos and a 60,000-strong singalong. Tickets for the 17th & 18th are sold out everywhere — the only resale inventory left is for the 19th fanzshow, and it's moving fast.",
+    highlights:["Sauti Sol headline fanzshow (2-hour set)","Gengetone All-Stars surprise set","Pyro & drone light show","60,000 capacity — final night"],
+  },
+  {
+    id:"kola-kopia", name:"DETTY DEZEMBA: KOLA KOPIA", subtitle:"Wizkid Live — 12th December",
+    headlineArtist:"Wizkid",
+    supportingArtists:["Diamond Platnumz","Adekunle Gold","Sauti Sol (DJ Set)","Nandy","Otile Brown","Khaligraph Jones"],
+    genre:"Afrobeats · Bongo · Amapiano",
+    dateLabel:"12 Dec 2026 · Jamhuri Day",
+    ticketDateLabel:"Fri 12 Dec — Jamhuri Night",
+    venue:"Uhuru Gardens", city:"Nairobi",
+    priceRange:"KES 2,500 – 3,500",
+    status:"AVAILABLE", accent:"emerald", monogram:"KK",
+    description:"Starboy lands in Nairobi for Jamhuri Day. Wizkid headlines Detty Dezemba's flagship night with a 90-minute set pulling from Morayo & Made In Lagos. Open-air at Uhuru Gardens, full carnival production, and the biggest Afrobeats lineup Kenya has seen this year.",
+    highlights:["Wizkid — 90 min headline set","Diamond Platnumz & Adekunle Gold support","Open-air carnival production","Jamhuri Day fireworks finale"],
+  },
+];
+
+/* LISTINGS — wide variety: tiers (Regular/VIP/VVIP), sections, group bundles,
+   single seats, hardcopy+eticket mix, all in 2500-3500 range */
+const LISTINGS = [
+  // ---- SOL FEST (19 Dec fanzshow) - 10 listings ----
+  { id:"l-sol-1", eventId:"sol-fest", sellerId:"s6", tier:"VVIP", section:"VVIP Gold — Row A", seatInfo:"Seat 7 (front rail)", quantity:1, price:3500, postedHoursAgo:2, viewingNow:14, hot:true, notes:"Front rail, next to stage ramp. Original PDF + transfer receipt available." },
+  { id:"l-sol-2", eventId:"sol-fest", sellerId:"s2", tier:"VIP", section:"VIP Block C — Row 12", seatInfo:"Seats 23 & 24 (together)", quantity:2, price:3200, postedHoursAgo:5, viewingNow:9, notes:"Selling both together only. E-ticket transfer via official SOL FEST portal." },
+  { id:"l-sol-3", eventId:"sol-fest", sellerId:"s1", tier:"VIP", section:"VIP Block A — Row 4", seatInfo:"Seat 11", quantity:1, price:3100, postedHoursAgo:8, viewingNow:6 },
+  { id:"l-sol-4", eventId:"sol-fest", sellerId:"s4", tier:"Regular", section:"Regular Green — Row 28", seatInfo:"Seat 102", quantity:1, price:2500, postedHoursAgo:1, viewingNow:22, hot:true, notes:"Cheapest on the platform. Moving abroad, can't attend." },
+  { id:"l-sol-5", eventId:"sol-fest", sellerId:"s7", tier:"Regular", section:"Regular Green — Row 15", seatInfo:"Seats 44, 45 & 46", quantity:3, price:2700, postedHoursAgo:3, viewingNow:11, notes:"Group of 3 — perfect for squad. Selling together only." },
+  { id:"l-sol-6", eventId:"sol-fest", sellerId:"s8", tier:"VIP", section:"VIP Block B — Row 8", seatInfo:"Seat 19", quantity:1, price:3000, postedHoursAgo:6, viewingNow:4 },
+  { id:"l-sol-7", eventId:"sol-fest", sellerId:"s5", tier:"Regular", section:"Regular Yellow — Row 40", seatInfo:"Seat 88", quantity:1, price:2600, postedHoursAgo:12, viewingNow:3 },
+  { id:"l-sol-8", eventId:"sol-fest", sellerId:"s3", tier:"VVIP", section:"VVIP Gold — Row C", seatInfo:"Seat 5", quantity:1, price:3400, postedHoursAgo:4, viewingNow:7, notes:"Hard copy + e-ticket. Will meet at Kasarani gate if preferred." },
+  { id:"l-sol-9", eventId:"sol-fest", sellerId:"s6", tier:"VIP", section:"VIP Block A — Row 2", seatInfo:"Seats 5 & 6 (together)", quantity:2, price:3300, postedHoursAgo:2, viewingNow:8, notes:"Second row from stage ramp. Two adjacent seats." },
+  { id:"l-sol-10", eventId:"sol-fest", sellerId:"s2", tier:"Regular", section:"Regular Green — Row 22", seatInfo:"Seat 67", quantity:1, price:2800, postedHoursAgo:9, viewingNow:5 },
+
+  // ---- KOLA KOPIA (12 Dec) - 10 listings ----
+  { id:"l-kk-1", eventId:"kola-kopia", sellerId:"s6", tier:"VVIP", section:"Starboy Pit — Front", seatInfo:"Standing pit wristband", quantity:1, price:3500, postedHoursAgo:1, viewingNow:18, hot:true, notes:"Front-pit wristband. Closer than front row seated. Original PDF." },
+  { id:"l-kk-2", eventId:"kola-kopia", sellerId:"s2", tier:"VIP", section:"VIP Gold — Row 3", seatInfo:"Seats 14 & 15", quantity:2, price:3300, postedHoursAgo:7, viewingNow:8, notes:"Two adjacent. E-ticket instant transfer after M-Pesa confirms." },
+  { id:"l-kk-3", eventId:"kola-kopia", sellerId:"s4", tier:"VIP", section:"VIP Gold — Row 7", seatInfo:"Seat 22", quantity:1, price:3000, postedHoursAgo:9, viewingNow:5 },
+  { id:"l-kk-4", eventId:"kola-kopia", sellerId:"s1", tier:"Regular", section:"Regular Field — Standing", seatInfo:"General field entry", quantity:2, price:2500, postedHoursAgo:2, viewingNow:16, hot:true, notes:"Two general-field entries. Selling as a pair." },
+  { id:"l-kk-5", eventId:"kola-kopia", sellerId:"s8", tier:"Regular", section:"Regular Field — Standing", seatInfo:"General field entry", quantity:1, price:2600, postedHoursAgo:4, viewingNow:6 },
+  { id:"l-kk-6", eventId:"kola-kopia", sellerId:"s3", tier:"VIP", section:"VIP Silver — Row 12", seatInfo:"Seats 8 & 9", quantity:2, price:2900, postedHoursAgo:10, viewingNow:4 },
+  { id:"l-kk-7", eventId:"kola-kopia", sellerId:"s7", tier:"VVIP", section:"Starboy Pit — Front", seatInfo:"Standing pit wristband", quantity:1, price:3400, postedHoursAgo:3, viewingNow:9 },
+  { id:"l-kk-8", eventId:"kola-kopia", sellerId:"s5", tier:"Regular", section:"Regular Field — Standing", seatInfo:"General field entry", quantity:1, price:2700, postedHoursAgo:14, viewingNow:2 },
+  { id:"l-kk-9", eventId:"kola-kopia", sellerId:"s6", tier:"VIP", section:"VIP Gold — Row 5", seatInfo:"Seat 18", quantity:1, price:3100, postedHoursAgo:5, viewingNow:7, notes:"Center stage view. E-ticket transfer within 5 min of payment." },
+  { id:"l-kk-10", eventId:"kola-kopia", sellerId:"s2", tier:"VVIP", section:"VVIP Skybox — Suite 4", seatInfo:"Shared suite (4 pax)", quantity:1, price:3200, postedHoursAgo:6, viewingNow:10, notes:"Skybox suite access — open bar included. Single entry." },
+];
+
+const FAQS = [
+  { q:"Are these tickets legit? How do I know I won't get scammed?", a:"Every ticket on TikitiXchange is sold through escrow — your M-Pesa payment sits with us until you confirm the e-ticket has arrived. Sellers above 5 sales are ID-verified (look for the gold tick). If a seller fails to deliver, we refund 100% within 24 hours, no questions asked." },
+  { q:"Why are only SOL FEST tickets for the 19th available?", a:"SOL FEST runs 17–19 December, but the 17th and 18th are completely sold out — not just on TikitiXchange, but at the box office too. The only resale inventory left in the market is for the 19th (Sauti Sol fanzshow). When 17th/18th tickets reappear, they'll show on this page first." },
+  { q:"Why are prices 2,500–3,500 when the box office was cheaper?", a:"These are resale tickets from fans who can no longer attend. The price reflects what each seller is asking — we cap the markup at 40% above face value to keep things fair. Cheapest listings sell first, so if you see one at 2,500, lock it in fast." },
+  { q:"How fast do I get my ticket after paying?", a:"Most e-tickets arrive within 2 minutes of M-Pesa confirming. You'll get the ticket both via SMS to your M-Pesa phone and via email. If 10 minutes pass with no ticket, WhatsApp us with your TX reference number immediately." },
+  { q:"What do I bring to the gate?", a:"Two things: (1) your e-ticket (printed or on your phone) and (2) the original national ID you used at checkout. The gate scanner matches your ID number to the ticket — so the ID holder must be the same person who bought the ticket." },
+  { q:"Can I buy tickets for a friend?", a:"Yes — but enter THEIR name and ID number at checkout, not yours. The ID at the gate must match the ID on the ticket. You can still pay from your own M-Pesa; just make sure the buyer details are for the person actually attending." },
+  { q:"What if the concert is cancelled or postponed?", a:"If the organizer officially cancels, we refund 100% of every transaction automatically — sellers agree to this when they list. If the show is postponed, your ticket stays valid for the new date. We'll WhatsApp every buyer with updates as soon as the organizer confirms." },
+  { q:"I'm a seller — how do I list my ticket?", a:"Right now listing is by invite while we scale. WhatsApp our support line with the event name, tier, section and seat, and we'll verify and list it within 30 minutes. We take a flat 8% commission on completed sales — no upfront fees." },
+];
+
+const TICKER_ITEMS = [
+  "🔥 SOL FEST 19th Dec — fanzshow tickets selling fast",
+  "⚡ Instant M-Pesa confirmation",
+  "🎤 Wizkid live at Uhuru Gardens — 12 Dec",
+  "🛡️ 100% buyer protection on every resale",
+  "🎫 Verified e-ticket transfer in minutes",
+  "💬 24/7 WhatsApp support",
+  "🇰🇪 Proudly Kenyan — built for Nairobi's concert scene",
+];
+
+const WHATSAPP_QUICK = [
+  "I want to buy a SOL FEST ticket",
+  "I want to buy a KOLA KOPIA ticket",
+  "My M-Pesa payment didn't confirm",
+  "I want to list my ticket for sale",
+];
+
+/* ---------- HELPERS ---------- */
+function $(s, p) { return (p || document).querySelector(s); }
+function $$(s, p) { return Array.from((p || document).querySelectorAll(s)); }
+function formatKES(n) { return "KES " + n.toLocaleString("en-KE"); }
+function getSeller(id) { return SELLERS.find(s => s.id === id); }
+function getEvent(id) { return EVENTS.find(e => e.id === id); }
+function getListings(eventId) { return LISTINGS.filter(l => l.eventId === eventId).sort((a,b) => a.price - b.price); }
+function tierClass(t) { return t === "VVIP" ? "vvip" : t === "VIP" ? "vip" : "regular"; }
+
+function svgIcon(id, size) {
+  return `<svg style="width:${size||16}px;height:${size||16}px"><use href="#${id}"/></svg>`;
+}
+
+function showToast(msg) {
+  const wrap = $("#toastWrap");
+  const t = document.createElement("div");
+  t.className = "toast success";
+  t.innerHTML = svgIcon("i-check", 16) + "<span>" + msg + "</span>";
+  wrap.appendChild(t);
+  requestAnimationFrame(() => t.classList.add("show"));
+  setTimeout(() => {
+    t.classList.remove("show");
+    setTimeout(() => t.remove(), 300);
+  }, 2500);
+}
+
+function copyText(text, label) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast(label + " copied: " + text));
+  } else {
+    // fallback
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); showToast(label + " copied"); } catch(e) {}
+    ta.remove();
+  }
+}
+
+/* ---------- RENDER: TICKER ---------- */
+function renderTicker() {
+  const items = [...TICKER_ITEMS, ...TICKER_ITEMS];
+  $("#tickerTrack").innerHTML = items.map(t => `<span>${t}</span>`).join("");
+}
+
+/* ---------- RENDER: EVENT TABS + DETAIL + LISTINGS ---------- */
+let activeEventId = EVENTS[0].id;
+
+function renderEventTabs() {
+  $("#eventTabs").innerHTML = EVENTS.map(ev => {
+    const listings = getListings(ev.id);
+    const cheapest = Math.min(...listings.map(l => l.price));
+    const active = ev.id === activeEventId ? "active" : "";
+    const emerald = ev.accent === "emerald" ? "emerald" : "";
+    const statusIcon = ev.status === "SELLING FAST" ? "i-fire" : "i-ticket";
+    return `
+      <button class="event-tab ${active} ${emerald}" data-event="${ev.id}">
+        <div class="event-tab-bg">
+          <div class="event-tab-overlay"></div>
+          <div class="event-tab-content">
+            <div>
+              <div class="event-tab-badge">${svgIcon(statusIcon, 11)} ${ev.status}</div>
+              <h3>${ev.name}</h3>
+              <div class="event-tab-sub">${ev.subtitle}</div>
+            </div>
+            <div class="event-tab-monogram">${ev.monogram}</div>
+          </div>
+        </div>
+        <div class="event-tab-meta">
+          <div class="event-tab-meta-left">
+            <span class="event-tab-meta-label">From</span>
+            <span class="event-tab-meta-value">${formatKES(cheapest)}</span>
+          </div>
+          <span class="event-tab-cta">${active ? "Viewing" : "View"} ${listings.length} listings ${svgIcon("i-arrow-right", 13)}</span>
+        </div>
+      </button>`;
+  }).join("");
+  $$(".event-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      activeEventId = tab.dataset.event;
+      renderEventTabs();
+      renderEventDetail();
+      renderListings();
+    });
+  });
+}
+
+function renderEventDetail() {
+  const ev = getEvent(activeEventId);
+  const listings = getListings(ev.id);
+  const emerald = ev.accent === "emerald" ? "emerald" : "";
+  $("#eventDetail").innerHTML = `
+    <div class="event-detail ${emerald}">
+      <div class="event-detail-bg">
+        <div class="event-detail-overlay"></div>
+        <div class="event-detail-content">
+          <div>
+            <div class="event-detail-badge">${svgIcon("i-mic", 12)} Headline: ${ev.headlineArtist}</div>
+            <h3>${ev.name}</h3>
+            <p class="event-detail-desc">${ev.description}</p>
+            <div class="event-detail-meta">
+              <span>${svgIcon("i-calendar", 14)} ${ev.dateLabel}</span>
+              <span>${svgIcon("i-pin", 14)} ${ev.venue}, ${ev.city}</span>
+              <span>${svgIcon("i-ticket", 14)} ${ev.ticketDateLabel}</span>
+            </div>
+            <div class="event-detail-artists">
+              ${ev.supportingArtists.map(a => `<span>${a}</span>`).join("")}
+            </div>
+          </div>
+          <div class="event-detail-side">
+            <div class="event-detail-side-label">Available now</div>
+            <div class="event-detail-side-value">${listings.length}</div>
+            <div class="event-detail-side-sub">resale listings</div>
+            <div class="event-detail-side-divider"></div>
+            <div class="event-detail-side-label">Price range</div>
+            <div class="event-detail-side-value" style="font-size:18px">${ev.priceRange}</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderListings() {
+  const ev = getEvent(activeEventId);
+  const listings = getListings(activeEventId);
+  const emerald = ev.accent === "emerald";
+  $("#listings").innerHTML = listings.map((l, i) => {
+    const s = getSeller(l.sellerId);
+    const tier = tierClass(l.tier);
+    const hot = l.hot ? `<div class="listing-hot">${svgIcon("i-fire", 10)} Hot</div>` : "";
+    const notes = l.notes ? `<div class="listing-notes">"${l.notes}"</div>` : "";
+    const verifiedTick = s.verified ? `<span class="verified-tick">${svgIcon("i-verified", 14)}</span>` : "";
+    return `
+      <div class="listing" data-listing="${l.id}">
+        ${hot}
+        <div class="listing-stripe ${tier}"></div>
+        <div class="listing-body">
+          <div class="listing-seller">
+            <div class="seller-avatar" style="background:${s.color}">${s.initials}</div>
+            <div style="flex:1;min-width:0">
+              <div class="seller-name-row">
+                <span class="seller-name">${s.name}</span>
+                ${verifiedTick}
+              </div>
+              <div class="seller-meta">
+                <span>${s.handle}</span> ·
+                <span class="star">${svgIcon("i-star", 10)} ${s.rating.toFixed(1)}</span> ·
+                <span>${s.sales} sales</span>
+              </div>
+            </div>
+            <span class="tier-badge ${tier}">${l.tier}</span>
+          </div>
+          <div class="listing-seat">
+            <div><div class="seat-cell-label">Section</div><div class="seat-cell-value">${l.section}</div></div>
+            <div><div class="seat-cell-label">Seats</div><div class="seat-cell-value">${l.seatInfo}</div></div>
+          </div>
+          ${notes}
+          <div class="listing-meta">
+            <span class="hot">${svgIcon("i-eye", 11)} ${l.viewingNow} viewing now</span>
+            <span>${svgIcon("i-clock", 11)} Posted ${l.postedHoursAgo}h ago</span>
+            <span>${svgIcon("i-users", 11)} ${l.quantity} ticket${l.quantity > 1 ? "s" : ""} available</span>
+            <span class="time">${svgIcon("i-bolt", 11)} ~${s.responseMins}min reply</span>
+          </div>
+          <div class="listing-footer">
+            <div>
+              <div class="price-label">Price per ticket</div>
+              <div class="price-value">${formatKES(l.price)}</div>
+            </div>
+            <button class="buy-btn ${emerald ? "emerald" : ""}" data-buy="${l.id}">Buy now ${svgIcon("i-arrow-right", 13)}</button>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+  $$("[data-buy]").forEach(btn => {
+    btn.addEventListener("click", () => openCheckout(btn.dataset.buy));
+  });
+}
+
+/* ---------- RENDER: FAQ ---------- */
+function renderFAQ() {
+  $("#faqList").innerHTML = FAQS.map((f, i) => `
+    <div class="faq-item" data-faq="${i}">
+      <button class="faq-q">
+        <span>${f.q}</span>
+        <svg class="faq-q-icon"><use href="#i-plus"/></svg>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">${f.a}</div></div>
+    </div>
+  `).join("");
+  $$(".faq-item").forEach(item => {
+    item.querySelector(".faq-q").addEventListener("click", () => {
+      const open = item.classList.contains("open");
+      $$(".faq-item").forEach(x => {
+        x.classList.remove("open");
+        x.querySelector(".faq-a").style.maxHeight = "0";
+      });
+      if (!open) {
+        item.classList.add("open");
+        const a = item.querySelector(".faq-a");
+        a.style.maxHeight = a.scrollHeight + "px";
+      }
+    });
+  });
+}
+
+/* ---------- WHATSAPP FAB ---------- */
+function setupWhatsapp() {
+  const quick = $("#whatsappQuick");
+  quick.innerHTML = WHATSAPP_QUICK.map(m =>
+    `<a href="${whatsappLink(m)}" target="_blank" rel="noopener">${m}</a>`
+  ).join("");
+  $("#whatsappPopupNumber").textContent = "Direct line: " + CONFIG.whatsappDisplay;
+  $("#whatsappOpenFull").href = whatsappLink();
+  $("#heroWhatsapp").href = whatsappLink();
+  $("#faqWhatsapp").href = whatsappLink();
+  $("#footerWhatsapp1").href = whatsappLink();
+  $("#footerWhatsapp2").href = whatsappLink();
+  $("#footerWhatsappNum").textContent = CONFIG.whatsappDisplay;
+  $("#safetyWhatsappNum").textContent = CONFIG.whatsappDisplay;
+
+  const popup = $("#whatsappPopup");
+  const btn = $("#whatsappFabBtn");
+  const close = $("#whatsappClose");
+  btn.addEventListener("click", () => popup.classList.toggle("open"));
+  close.addEventListener("click", () => popup.classList.remove("open"));
+}
+
+/* ---------- MOBILE NAV ---------- */
+function setupMobileNav() {
+  const toggle = $("#menuToggle");
+  const nav = $("#mobileNav");
+  toggle.addEventListener("click", () => nav.classList.toggle("open"));
+  $$("#mobileNav a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+}
+
+/* ============================================================
+   CHECKOUT FLOW
+   ============================================================ */
+const checkout = {
+  listing: null,
+  event: null,
+  step: 0,
+  quantity: 1,
+  reference: "TX-000000",
+  buyer: { name:"", email:"", phone:"", idNumber:"", notes:"", agreeTerms:false },
+};
+
+function makeReference() {
+  const n = Math.floor(100000 + Math.random() * 900000);
+  return "TX-" + n;
+}
+
+function openCheckout(listingId) {
+  const l = LISTINGS.find(x => x.id === listingId);
+  if (!l) return;
+  checkout.listing = l;
+  checkout.event = getEvent(l.eventId);
+  checkout.step = 0;
+  checkout.quantity = 1;
+  checkout.reference = makeReference();
+  checkout.buyer = { name:"", email:"", phone:"", idNumber:"", notes:"", agreeTerms:false };
+  renderCheckout();
+  $("#checkoutOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeCheckout() {
+  $("#checkoutOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function gotoStep(step) {
+  checkout.step = step;
+  renderCheckout();
+}
+
+function renderCheckout() {
+  const { listing: l, event: ev, step, quantity, reference } = checkout;
+  if (!l || !ev) return;
+  const seller = getSeller(l.sellerId);
+  const total = l.price * quantity;
+  const emerald = ev.accent === "emerald";
+
+  // Header ref
+  $("#checkoutRef").textContent = "Ref: " + reference;
+
+  // Stepper
+  $$(".step-node").forEach((n, i) => {
+    n.classList.toggle("active", i === step);
+    n.classList.toggle("done", i < step);
+    const circle = n.querySelector(".step-circle");
+    if (i < step) circle.innerHTML = svgIcon("i-check", 14);
+    else circle.textContent = (i + 1);
+  });
+  $$(".step-line").forEach((line, i) => line.classList.toggle("done", i < step));
+
+  // Steps visibility
+  $$(".modal-step").forEach((s, i) => s.classList.toggle("active", i === step));
+
+  // Step 1 details
+  $("#ce-bg").className = "checkout-event-card-bg " + (emerald ? "emerald" : "magenta");
+  $("#ce-date").textContent = ev.ticketDateLabel.toUpperCase();
+  $("#ce-name").textContent = ev.name;
+  $("#ce-sub").textContent = ev.headlineArtist + " · " + ev.venue;
+  const tierEl = $("#ce-tier");
+  tierEl.textContent = l.tier;
+  tierEl.className = "tier-badge " + tierClass(l.tier);
+  $("#ce-section").textContent = l.section;
+  $("#ce-seats").textContent = l.seatInfo;
+  $("#ce-seller-avatar").textContent = seller.initials;
+  $("#ce-seller-avatar").style.background = seller.color;
+  $("#ce-seller-name").innerHTML = seller.name + (seller.verified ? ` <span class="verified-tick">${svgIcon("i-verified", 14)}</span>` : "");
+  $("#ce-seller-meta").textContent = `${seller.rating.toFixed(1)}★ · ${seller.sales} sales · ~${seller.responseMins}min reply`;
+  $("#ce-max").textContent = l.quantity;
+  $("#qtyValue").textContent = quantity;
+  $("#qtyHint").textContent = `${l.quantity - quantity} will remain after your purchase`;
+  $("#qtyMinus").disabled = quantity <= 1;
+  $("#qtyPlus").disabled = quantity >= l.quantity;
+  $("#ce-price-unit").textContent = formatKES(l.price);
+  $("#ce-qty-display").textContent = quantity;
+  $("#ce-subtotal").textContent = formatKES(total);
+  $("#ce-total").textContent = formatKES(total);
+
+  // Step 3 payment — uses CONSTANT account number from CONFIG (every buyer pays to the same account)
+  $("#pay-paybill").textContent = CONFIG.mpesaPaybill;
+  $("#pay-account").textContent = CONFIG.mpesaAccount;
+  $("#pay-amount").textContent = formatKES(total);
+  $("#pay-amount-text").textContent = formatKES(total);
+  $("#ps-paybill").textContent = CONFIG.mpesaPaybill;
+  $("#ps-account").textContent = CONFIG.mpesaAccount;
+  $("#ps-amount").textContent = formatKES(total);
+  $("#payHelpWhatsapp").href = whatsappLink(`Hi! I've just paid ${formatKES(total)} to paybill ${CONFIG.mpesaPaybill}, account ${CONFIG.mpesaAccount} (my ref ${reference}). Please confirm receipt.`);
+
+  // Step 4 confirmation
+  $("#conf-phone").textContent = checkout.buyer.phone || "your phone";
+  $("#conf-email").textContent = checkout.buyer.email || "your email";
+  $("#conf-ref").textContent = reference;
+  $("#conf-total").textContent = formatKES(total);
+  $("#conf-seller").textContent = seller.name;
+  $("#conf-id").textContent = checkout.buyer.idNumber || "your ID";
+  $("#confWhatsapp").href = whatsappLink(`Hi! I've completed purchase ${reference}. I want to confirm my e-ticket delivery.`);
+  $("#conf-body").innerHTML = `
+    <div class="receipt-row"><span class="label">Event</span><span class="val">${ev.name}</span></div>
+    <div class="receipt-row"><span class="label">Date</span><span class="val">${ev.ticketDateLabel}</span></div>
+    <div class="receipt-row"><span class="label">Venue</span><span class="val">${ev.venue}, ${ev.city}</span></div>
+    <div class="receipt-row"><span class="label">Tier</span><span class="val">${l.tier}</span></div>
+    <div class="receipt-row"><span class="label">Section</span><span class="val">${l.section}</span></div>
+    <div class="receipt-row"><span class="label">Seats</span><span class="val">${l.seatInfo}</span></div>
+    <div class="receipt-row"><span class="label">Quantity</span><span class="val">${quantity} × ${formatKES(l.price)}</span></div>
+    <div class="receipt-row"><span class="label">Buyer</span><span class="val">${checkout.buyer.name || "—"}</span></div>
+    <div class="receipt-row"><span class="label">Seller</span><span class="val">${seller.name} (${seller.handle})</span></div>
+  `;
+
+  // Step 2 form - reflect current buyer values
+  $("#f-name").value = checkout.buyer.name;
+  $("#f-id").value = checkout.buyer.idNumber;
+  $("#f-phone").value = checkout.buyer.phone;
+  $("#f-email").value = checkout.buyer.email;
+  $("#f-notes").value = checkout.buyer.notes;
+  $("#termsCheck").classList.toggle("checked", checkout.buyer.agreeTerms);
+}
+
+/* Step 1 handlers */
+$("#qtyMinus").addEventListener("click", () => {
+  if (checkout.quantity > 1) { checkout.quantity--; renderCheckout(); }
+});
+$("#qtyPlus").addEventListener("click", () => {
+  if (checkout.quantity < checkout.listing.quantity) { checkout.quantity++; renderCheckout(); }
+});
+$("#step1Next").addEventListener("click", () => gotoStep(1));
+
+/* Step 2 handlers — form validation */
+function validateBuyer() {
+  const b = checkout.buyer;
+  const nameOk = b.name.trim().length >= 3;
+  const idOk = b.idNumber.length >= 6;
+  const phoneOk = /^(\+?254|0)?7\d{8}$/.test(b.phone.replace(/\s/g, ""));
+  const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email);
+  return { nameOk, idOk, phoneOk, emailOk, allOk: nameOk && idOk && phoneOk && emailOk && b.agreeTerms };
+}
+
+["f-name","f-id","f-phone","f-email"].forEach(id => {
+  const el = $("#" + id);
+  el.addEventListener("input", () => {
+    const key = id === "f-name" ? "name" : id === "f-id" ? "idNumber" : id === "f-phone" ? "phone" : "email";
+    checkout.buyer[key] = el.value;
+    // live validation styling
+    const b = validateBuyer();
+    if (el.value) {
+      el.classList.toggle("error",
+        (id === "f-name" && !b.nameOk) ||
+        (id === "f-id" && !b.idOk) ||
+        (id === "f-phone" && !b.phoneOk) ||
+        (id === "f-email" && !b.emailOk)
+      );
+    } else el.classList.remove("error");
+  });
+});
+$("#f-notes").addEventListener("input", () => checkout.buyer.notes = $("#f-notes").value);
+$("#termsBox").addEventListener("click", () => {
+  checkout.buyer.agreeTerms = !checkout.buyer.agreeTerms;
+  $("#termsCheck").classList.toggle("checked", checkout.buyer.agreeTerms);
+});
+
+$("#step2Back").addEventListener("click", () => gotoStep(0));
+$("#step2Next").addEventListener("click", () => {
+  const v = validateBuyer();
+  if (!v.allOk) {
+    const missing = [];
+    if (!v.nameOk) missing.push("name");
+    if (!v.idOk) missing.push("ID number");
+    if (!v.phoneOk) missing.push("valid M-Pesa phone");
+    if (!v.emailOk) missing.push("valid email");
+    if (!checkout.buyer.agreeTerms) missing.push("agree to terms");
+    showToast("Please complete: " + missing.join(", "));
+    return;
+  }
+  gotoStep(2);
+});
+
+/* Step 3 handlers */
+$("#step3Back").addEventListener("click", () => gotoStep(1));
+$("#step3Next").addEventListener("click", () => gotoStep(3));
+
+/* Copy buttons */
+$$(".copy-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = $("#" + btn.dataset.copy);
+    copyText(target.textContent, btn.getAttribute("aria-label") || "Copied");
+  });
+});
+
+/* Step 4 handlers */
+$("#step4Done").addEventListener("click", closeCheckout);
+
+/* Modal close */
+$("#checkoutClose").addEventListener("click", closeCheckout);
+$("#checkoutOverlay").addEventListener("click", (e) => {
+  if (e.target === $("#checkoutOverlay")) closeCheckout();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("#checkoutOverlay").classList.contains("open")) closeCheckout();
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderTicker();
+renderEventTabs();
+renderEventDetail();
+renderListings();
+renderFAQ();
+setupWhatsapp();
+setupMobileNav();
+</script>
+
+</body>
+</html>
